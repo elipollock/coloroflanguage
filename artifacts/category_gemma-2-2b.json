@@ -1,0 +1,243 @@
+{
+  "model": "gemma-2-2b",
+  "layer": 8,
+  "summary": {
+    "chance": 0.09090909090909091,
+    "category_only_acc": 0.30687830687830686,
+    "heldout_acc": 0.6291887125220459,
+    "category_out_acc": 0.36684303350970016,
+    "category_reader_ceiling": 0.32275132275132273,
+    "heldout_acc_where_category_guess_wrong": 0.5432569974554707,
+    "share_where_category_guess_wrong": 0.6931216931216931
+  },
+  "categories": [
+    {
+      "category": "object",
+      "n_concepts": 62,
+      "n_colors": 10,
+      "best_single_guess": 0.1935483870967742,
+      "heldout_acc": 0.5161290322580645,
+      "category_out_acc": 0.3602150537634409,
+      "category_out_top_prediction": "white",
+      "category_out_top_prediction_share": 0.3225806451612903,
+      "true_colors": {
+        "red": 8,
+        "orange": 4,
+        "yellow": 7,
+        "blue": 5,
+        "purple": 1,
+        "pink": 6,
+        "brown": 1,
+        "black": 12,
+        "white": 8,
+        "gray": 10
+      }
+    },
+    {
+      "category": "animal",
+      "n_concepts": 57,
+      "n_colors": 10,
+      "best_single_guess": 0.24561403508771928,
+      "heldout_acc": 0.52046783625731,
+      "category_out_acc": 0.23684210526315788,
+      "category_out_top_prediction": "yellow",
+      "category_out_top_prediction_share": 0.24269005847953215,
+      "true_colors": {
+        "red": 4,
+        "orange": 6,
+        "yellow": 3,
+        "green": 4,
+        "blue": 1,
+        "pink": 7,
+        "brown": 6,
+        "black": 7,
+        "white": 5,
+        "gray": 14
+      }
+    },
+    {
+      "category": "food",
+      "n_concepts": 50,
+      "n_colors": 9,
+      "best_single_guess": 0.3,
+      "heldout_acc": 0.6833333333333333,
+      "category_out_acc": 0.33,
+      "category_out_top_prediction": "yellow",
+      "category_out_top_prediction_share": 0.20666666666666667,
+      "true_colors": {
+        "red": 3,
+        "orange": 2,
+        "yellow": 8,
+        "green": 1,
+        "purple": 3,
+        "pink": 5,
+        "brown": 15,
+        "black": 2,
+        "white": 11
+      }
+    },
+    {
+      "category": "material",
+      "n_concepts": 47,
+      "n_colors": 10,
+      "best_single_guess": 0.3617021276595745,
+      "heldout_acc": 0.7411347517730497,
+      "category_out_acc": 0.475177304964539,
+      "category_out_top_prediction": "brown",
+      "category_out_top_prediction_share": 0.3404255319148936,
+      "true_colors": {
+        "red": 1,
+        "orange": 1,
+        "yellow": 1,
+        "green": 2,
+        "blue": 3,
+        "purple": 1,
+        "brown": 5,
+        "black": 10,
+        "white": 6,
+        "gray": 17
+      }
+    },
+    {
+      "category": "nature",
+      "n_concepts": 39,
+      "n_colors": 9,
+      "best_single_guess": 0.4358974358974359,
+      "heldout_acc": 0.6923076923076923,
+      "category_out_acc": 0.24786324786324787,
+      "category_out_top_prediction": "white",
+      "category_out_top_prediction_share": 0.3333333333333333,
+      "true_colors": {
+        "red": 2,
+        "orange": 2,
+        "yellow": 2,
+        "green": 1,
+        "blue": 17,
+        "brown": 3,
+        "black": 2,
+        "white": 5,
+        "gray": 5
+      }
+    },
+    {
+      "category": "fruit",
+      "n_concepts": 33,
+      "n_colors": 8,
+      "best_single_guess": 0.2727272727272727,
+      "heldout_acc": 0.7272727272727273,
+      "category_out_acc": 0.6818181818181818,
+      "category_out_top_prediction": "purple",
+      "category_out_top_prediction_share": 0.22727272727272727,
+      "true_colors": {
+        "red": 6,
+        "orange": 9,
+        "yellow": 3,
+        "green": 3,
+        "blue": 1,
+        "purple": 7,
+        "pink": 3,
+        "brown": 1
+      }
+    },
+    {
+      "category": "flower",
+      "n_concepts": 30,
+      "n_colors": 7,
+      "best_single_guess": 0.4,
+      "heldout_acc": 0.5055555555555555,
+      "category_out_acc": 0.20555555555555555,
+      "category_out_top_prediction": "green",
+      "category_out_top_prediction_share": 0.6,
+      "true_colors": {
+        "red": 2,
+        "orange": 1,
+        "yellow": 4,
+        "blue": 2,
+        "purple": 12,
+        "pink": 7,
+        "white": 2
+      }
+    },
+    {
+      "category": "vegetable",
+      "n_concepts": 25,
+      "n_colors": 7,
+      "best_single_guess": 0.36,
+      "heldout_acc": 0.7333333333333333,
+      "category_out_acc": 0.5266666666666666,
+      "category_out_top_prediction": "yellow",
+      "category_out_top_prediction_share": 0.30666666666666664,
+      "true_colors": {
+        "red": 3,
+        "orange": 5,
+        "yellow": 1,
+        "green": 9,
+        "purple": 5,
+        "brown": 1,
+        "white": 1
+      }
+    },
+    {
+      "category": "plant",
+      "n_concepts": 20,
+      "n_colors": 3,
+      "best_single_guess": 0.6,
+      "heldout_acc": 0.825,
+      "category_out_acc": 0.5333333333333333,
+      "category_out_top_prediction": "brown",
+      "category_out_top_prediction_share": 0.325,
+      "true_colors": {
+        "yellow": 2,
+        "green": 12,
+        "brown": 6
+      }
+    },
+    {
+      "category": "body",
+      "n_concepts": 10,
+      "n_colors": 5,
+      "best_single_guess": 0.4,
+      "heldout_acc": 0.5833333333333334,
+      "category_out_acc": 0.16666666666666666,
+      "category_out_top_prediction": "gray",
+      "category_out_top_prediction_share": 0.5166666666666667,
+      "true_colors": {
+        "red": 2,
+        "purple": 1,
+        "pink": 2,
+        "black": 1,
+        "white": 4
+      }
+    },
+    {
+      "category": "character",
+      "n_concepts": 5,
+      "n_colors": 5,
+      "best_single_guess": 0.2,
+      "heldout_acc": 0.06666666666666667,
+      "category_out_acc": 0.03333333333333333,
+      "category_out_top_prediction": "gray",
+      "category_out_top_prediction_share": 0.4,
+      "true_colors": {
+        "red": 1,
+        "blue": 1,
+        "pink": 1,
+        "black": 1,
+        "white": 1
+      }
+    }
+  ],
+  "category_counts": {
+    "object": 62,
+    "fruit": 33,
+    "flower": 30,
+    "body": 10,
+    "vegetable": 25,
+    "material": 47,
+    "animal": 57,
+    "food": 50,
+    "nature": 39,
+    "character": 5,
+    "plant": 20
+  }
+}

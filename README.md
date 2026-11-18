@@ -62,6 +62,48 @@ Accuracy is always on **concepts the probe never saw** (5-fold, split by concept
   fires on ruby, rose, lipstick, blush) but cover only about a third of colored concepts
   (`python -m colorlang.sae`). That mode was removed from the viewer.
 
+### Color or category?
+
+Color and category are tangled in the concept list (most plants are green, most water is blue),
+so `python -m colorlang.category` tags every concept with one of 11 coarse categories
+(`data/categories.json`) and asks how much of the probe's accuracy category could explain.
+
+| | GPT-2 small | Gemma-2-2b |
+|---|---|---|
+| Chance | 9% | 9% |
+| Category alone (most common color of the concept's category) | 31% | 31% |
+| Probe, unseen concepts | 30% | 63% |
+| Probe, on concepts where the category guess is wrong (69% of them) | 23% | 54% |
+| Probe, whole category unseen in training | 17% | 37% |
+
+- **Gemma reads more than category.** It doubles the category-only baseline and is still right
+  54% of the time on concepts whose color is not their category's usual one.
+- **But much of its accuracy depends on having seen the category.** Removing a whole category
+  from training drops it from 63% to 37%. It holds up on fruit (68% with no fruit in training,
+  across 8 colors), vegetables (53%) and materials (48%). It collapses on flowers (21%; it calls
+  60% of them green), nature (25%), animals (24%) and body parts (17%).
+- **GPT-2's probe is no better than category alone**, so its color signal is mostly category.
+
+The categories are coarse and hand-assigned, so finer sub-categories (water vs. weather within
+"nature") could still explain part of the within-category accuracy.
+
+### Comparing similar words
+
+Words of one kind share most of their color reading: one "days of the week" feature pushes all
+seven days toward yellow. The viewer's **Compare similar words** panel (`colorlang/compare.py`)
+scores each word at the end of 20 neutral carrier sentences, subtracts the set's average score,
+and shows what is left, together with how many of the 20 sentences agree on each word's color.
+
+On Gemma the months come out seasonally sensible although every month reads blue on its own:
+October orange (18 of 20 sentences), February pink (18), March and May green (20, 17), January
+gray (20), July blue (16), December brown (17). The days are less interpretable: Monday yellow
+(18), Wednesday green (18), Saturday red (17), with Tuesday and Friday unstable (10 and 6).
+
+Two cautions. The relative scores are small (about +0.4 to +1.2, versus +3 to +5 between
+differently colored fruits), and a difference that is stable across sentences shows the model
+treats the word consistently, not that the difference is about color. The split-half reliability
+figure is near 1.0 for every set tried, so the per-word sentence count is the more useful number.
+
 Caveats: the probe always outputs a distribution, even for "the", so low-confidence readings are
 noise. Gray is the probe's default: about +1.1 of a gray score is baseline rather than evidence.
 Feature descriptions are Neuronpedia's automatic labels and are sometimes wrong. The concept list is hand-written and small. Per-layer numbers and confusion matrices are in
@@ -105,6 +147,8 @@ Gemma is loaded from the ungated mirror `unsloth/gemma-2-2b`; the Gemma terms of
 - `colorlang/probe.py` — probe training and evaluation
 - `colorlang/sae.py` — SAE loading (GPT-2 res-jb, Gemma Scope); standalone color-feature search
 - `colorlang/decompose.py` — splits the probe's score into SAE-feature contributions
+- `colorlang/category.py` — color-vs-category test (leave a whole category out)
+- `colorlang/compare.py` — relative colors within a set of similar words, with a stability check
 - `colorlang/labels.py` — Neuronpedia feature descriptions, cached
 - `colorlang/colorize.py` — per-token scoring and explanation of arbitrary text
 - `colorlang/server.py`, `web/index.html` — the viewer

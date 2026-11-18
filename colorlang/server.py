@@ -5,7 +5,7 @@ import argparse
 import os
 
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
@@ -52,6 +52,24 @@ def info():
 def colorize(req: ColorizeRequest):
     text = req.text[:8000]
     return remote_colorize(text) if BACKEND == "modal" else colorizer().colorize(text)
+
+
+class CompareRequest(BaseModel):
+    words: list[str]
+
+
+@app.post("/api/compare")
+def compare(req: CompareRequest):
+    """Score a set of words relative to each other (see colorlang/compare.py)."""
+    words = [w[:60] for w in req.words][:40]
+    try:
+        if BACKEND == "modal":
+            import modal
+
+            return modal.Cls.from_name("coloroflanguage", "Scorer")(model=MODEL).compare.remote(words)
+        return colorizer().compare(words)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
 
 
 class LabelsRequest(BaseModel):

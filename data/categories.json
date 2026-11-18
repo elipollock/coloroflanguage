@@ -1,0 +1,66 @@
+{
+  "_note": "A coarse category for every concept in concepts.json, used to test whether the color probe reads color or merely category (python -m colorlang.category).",
+  "fruit": [
+    "apple", "strawberry", "cherry", "raspberry", "cranberry", "pomegranate", "tangerine", "apricot",
+    "cantaloupe", "clementine", "papaya", "persimmon", "mango", "kumquat", "nectarine", "banana",
+    "lemon", "pineapple", "lime", "avocado", "kiwi", "blueberry", "grape", "plum", "fig", "mulberry",
+    "acai", "boysenberry", "elderberry", "peach", "grapefruit", "guava", "coconut"
+  ],
+  "vegetable": [
+    "tomato", "chili pepper", "radish", "carrot", "pumpkin", "sweet potato", "yam", "butternut squash",
+    "corn", "broccoli", "spinach", "cucumber", "lettuce", "pea", "celery", "zucchini", "kale",
+    "asparagus", "eggplant", "beet", "taro", "ube", "aubergine", "potato", "cauliflower"
+  ],
+  "food": [
+    "ketchup", "paprika", "hot sauce", "marmalade", "cheddar", "butter", "mustard", "egg yolk", "honey",
+    "cheese", "custard", "turmeric", "omelet", "pickle", "grape juice", "grape jelly", "wine",
+    "bubblegum", "cotton candy", "strawberry milkshake", "ham", "taffy", "chocolate", "coffee",
+    "chestnut", "walnut", "hazelnut", "cinnamon", "cocoa", "pretzel", "gravy", "peanut", "almond",
+    "toast", "espresso", "caramel", "molasses", "licorice", "caviar", "milk", "salt", "sugar", "flour",
+    "rice", "marshmallow", "cream", "yogurt", "mayonnaise", "tofu", "mozzarella"
+  ],
+  "flower": [
+    "rose", "poppy", "marigold", "sunflower", "daffodil", "dandelion", "buttercup", "cornflower",
+    "hydrangea", "lavender", "lilac", "orchid", "iris", "wisteria", "thistle", "crocus", "lupine",
+    "heather", "petunia", "pansy", "hyacinth", "cherry blossom", "peony", "carnation", "hibiscus",
+    "azalea", "lotus", "camellia", "daisy", "lily"
+  ],
+  "plant": [
+    "hay", "straw", "grass", "leaf", "moss", "fern", "cactus", "shamrock", "pine tree", "basil", "mint",
+    "seaweed", "parsley", "clover", "acorn", "bark", "tree trunk", "log", "pinecone", "twig"
+  ],
+  "animal": [
+    "lobster", "ladybug", "cardinal", "crab", "goldfish", "tiger", "monarch butterfly", "fox",
+    "orangutan", "clownfish", "canary", "bumblebee", "chick", "frog", "alligator", "grasshopper",
+    "lizard", "peacock", "flamingo", "piglet", "salmon", "pig", "shrimp", "prawn", "earthworm", "bear",
+    "beaver", "moose", "otter", "sparrow", "deer", "crow", "raven", "panther", "bat", "spider", "ant",
+    "gorilla", "swan", "polar bear", "dove", "seagull", "egret", "elephant", "mouse", "wolf", "rhino",
+    "dolphin", "pigeon", "koala", "donkey", "seal", "shark", "squirrel", "hippo", "rat", "manatee"
+  ],
+  "material": [
+    "ruby", "rust", "sulfur", "emerald", "jade", "sapphire", "lapis lazuli", "cobalt", "amethyst",
+    "wood", "leather", "cardboard", "burlap", "cork", "coal", "tar", "ink", "charcoal", "soot",
+    "asphalt", "obsidian", "oil", "ebony", "tarmac", "cotton", "pearl", "ivory", "chalk", "paper",
+    "porcelain", "stone", "ash", "concrete", "steel", "rock", "cement", "gravel", "pebble", "slate",
+    "granite", "iron", "lead", "pewter", "aluminum", "tin", "boulder", "graphite"
+  ],
+  "nature": [
+    "lava", "Mars", "ember", "campfire", "sun", "lightning", "jungle", "sky", "ocean", "sea", "lake",
+    "Neptune", "water", "wave", "river", "lagoon", "raindrop", "pond", "bay", "tide", "rain", "fjord",
+    "Uranus", "glacier", "mud", "soil", "dirt", "night", "shadow", "snow", "cloud", "snowflake",
+    "avalanche", "blizzard", "fog", "storm cloud", "smoke", "mist", "dust"
+  ],
+  "object": [
+    "firetruck", "brick", "lipstick", "stop sign", "fire hydrant", "barn", "fire extinguisher",
+    "fire engine", "basketball", "traffic cone", "life jacket", "jack-o'-lantern", "taxi", "school bus",
+    "rubber duck", "sponge", "sticky note", "highlighter", "bulldozer", "jeans", "denim",
+    "swimming pool", "aquarium", "police uniform", "wizard robe", "ballet slipper", "tutu", "blush",
+    "conch shell", "piggy bank", "valentine", "saddle", "tire", "tuxedo", "top hat", "vinyl record",
+    "chalkboard", "hearse", "cauldron", "limousine", "witch hat", "bowling ball", "hockey puck",
+    "mascara", "igloo", "snowman", "wedding dress", "napkin", "tissue", "lab coat", "bandage",
+    "golf ball", "battleship", "pavement", "sidewalk", "anvil", "nail", "tombstone", "armor",
+    "duct tape", "cinder block", "wrench"
+  ],
+  "body": ["blood", "heart", "bruise", "tongue", "gums", "pupil", "tooth", "bone", "skull", "skeleton"],
+  "character": ["devil", "Smurf", "Barbie", "ninja", "ghost"]
+}

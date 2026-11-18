@@ -69,6 +69,15 @@ class Colorizer:
             tokens.append(tok)
         return {"tokens": tokens}
 
+    def last_token_logits(self, texts: list[str]) -> np.ndarray:
+        """Probe logits at the final token of each text: [n_texts, n_colors]."""
+        return self.lm.last_token_states(texts)[:, self.layer] @ self.W.T + self.b
+
+    def compare(self, words: list[str]) -> dict:
+        from .compare import compare
+
+        return compare(self.last_token_logits, words)
+
     def _explain(self, x: np.ndarray, top: np.ndarray) -> list[dict]:
         """For each token, split the logit of its top color into SAE-feature contributions."""
         acts, total, feat, resid = self.dec(x)

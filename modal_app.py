@@ -51,6 +51,10 @@ class Scorer:
     def colorize(self, text: str) -> dict:
         return self.cz.colorize(text)
 
+    @modal.method()
+    def compare(self, words: list[str]) -> dict:
+        return self.cz.compare(words)
+
 
 @app.local_entrypoint()
 def main(model: str = "gemma-2-2b", layer: int = -1):
