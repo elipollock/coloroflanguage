@@ -1,0 +1,155 @@
+{
+  "model": "gpt2",
+  "layer": 5,
+  "sae": "jbloom/GPT2-Small-SAEs-Reformatted/blocks.5.hook_resid_pre",
+  "canonical": true,
+  "neuronpedia": "gpt2-small/5-res-jb",
+  "explained_variance": 0.7944189310073853,
+  "heldout_concept_acc": 0.013227513227513227,
+  "heldout_fired_frac": 0.3253968253968254,
+  "heldout_acc_when_fired": 0.04065040650406504,
+  "top_k": 4,
+  "n_features": 6,
+  "features": {
+    "red": [],
+    "orange": [
+      {
+        "index": 2591,
+        "dprime": 0.24058318138122559,
+        "mean_in": 0.16997051239013672,
+        "mean_out": 0.024874774739146233,
+        "coverage_in": 0.13333333333333333,
+        "coverage_out": 0.08333333333333333,
+        "act_on_color_word": 0.018624715507030487,
+        "top_concepts": [
+          "jack-o'-lantern",
+          "highlighter",
+          "orchid",
+          "elderberry",
+          "walnut",
+          "grapefruit",
+          "bubblegum",
+          "cantaloupe"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/2591",
+        "neuronpedia_explanation": "transport-related terms"
+      }
+    ],
+    "yellow": [],
+    "green": [
+      {
+        "index": 14023,
+        "dprime": 0.29539474844932556,
+        "mean_in": 1.8345143795013428,
+        "mean_out": 0.021138478070497513,
+        "coverage_in": 0.125,
+        "coverage_out": 0.014450867052023121,
+        "act_on_color_word": 0.057390328496694565,
+        "top_concepts": [
+          "grass",
+          "moss",
+          "gravel",
+          "asphalt",
+          "seaweed",
+          "hay",
+          "sunflower",
+          "cactus"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/14023",
+        "neuronpedia_explanation": "references to the word \"grass\" at varying activations"
+      }
+    ],
+    "blue": [],
+    "purple": [
+      {
+        "index": 24548,
+        "dprime": 0.2874123752117157,
+        "mean_in": 0.13343282043933868,
+        "mean_out": 0.028754664584994316,
+        "coverage_in": 0.1,
+        "coverage_out": 0.05459770114942529,
+        "act_on_color_word": 0.1921556442975998,
+        "top_concepts": [
+          "sapphire",
+          "lupine",
+          "kumquat",
+          "aubergine",
+          "ebony",
+          "walnut",
+          "porcelain",
+          "graphite"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/24548",
+        "neuronpedia_explanation": "technical specifications related to computer hardware, such as processors and cores"
+      },
+      {
+        "index": 15473,
+        "dprime": 0.20380935072898865,
+        "mean_in": 0.16248610615730286,
+        "mean_out": 0.06471604853868484,
+        "coverage_in": 0.13333333333333333,
+        "coverage_out": 0.06609195402298851,
+        "act_on_color_word": 0.2046702802181244,
+        "top_concepts": [
+          "pomegranate",
+          "lavender",
+          "celery",
+          "hippo",
+          "custard",
+          "emerald",
+          "Uranus",
+          "cucumber"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/15473",
+        "neuronpedia_explanation": "terms related to specific types of human identification, such as race and gender"
+      },
+      {
+        "index": 7619,
+        "dprime": 0.18872946500778198,
+        "mean_in": 0.08577945828437805,
+        "mean_out": 0.023069089278578758,
+        "coverage_in": 0.1,
+        "coverage_out": 0.04597701149425287,
+        "act_on_color_word": 0.007828153669834137,
+        "top_concepts": [
+          "Smurf",
+          "lupine",
+          "tombstone",
+          "shamrock",
+          "burlap",
+          "snowman",
+          "kumquat",
+          "napkin"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/7619",
+        "neuronpedia_explanation": "names related to people or places"
+      },
+      {
+        "index": 4154,
+        "dprime": 0.1583131104707718,
+        "mean_in": 0.10204403847455978,
+        "mean_out": 0.04073846712708473,
+        "coverage_in": 0.1,
+        "coverage_out": 0.08908045977011494,
+        "act_on_color_word": 0.25501102209091187,
+        "top_concepts": [
+          "bruise",
+          "shamrock",
+          "firetruck",
+          "cobalt",
+          "daffodil",
+          "bowling ball",
+          "bulldozer",
+          "rhino"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/4154",
+        "neuronpedia_explanation": "names of individuals"
+      }
+    ],
+    "pink": [],
+    "brown": [],
+    "black": [],
+    "white": [],
+    "gray": []
+  }
+}

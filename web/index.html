@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color of Language</title>
+<style>
+  :root {
+    --bg: #2b2c33; --card: #1d1e24; --ink: #ecebe6; --muted: #9a9ba6; --line: #3a3b45;
+    --c: #2b2c33; --strength: 0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font: 15px/1.5 ui-sans-serif, system-ui, "Segoe UI", sans-serif; color: var(--ink);
+    background: color-mix(in oklab, var(--c) calc(var(--strength) * 85%), var(--bg));
+    transition: background-color .35s ease;
+  }
+  header { padding: 28px 32px 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+  h1 { font: 600 22px/1.2 Georgia, "Times New Roman", serif; margin: 0; letter-spacing: .01em; }
+  .meta { color: var(--ink); opacity: .75; font-size: 13px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; padding: 16px 32px 40px; max-width: 1280px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 16px; } header { padding: 20px 16px 4px; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  #stage { cursor: none; min-height: 260px; font: 24px/1.9 Georgia, "Times New Roman", serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .w { border-radius: 4px; transition: background-color .15s; }
+  .w.hot { background: color-mix(in oklab, var(--wc) 38%, transparent); }
+  body.paint .w.has { background: color-mix(in oklab, var(--wc) calc(var(--ws) * 45%), transparent);
+                      box-shadow: inset 0 -3px 0 color-mix(in oklab, var(--wc) calc(30% + var(--ws) * 70%), transparent); }
+  #blob {
+    position: fixed; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+    pointer-events: none; z-index: 10; opacity: 0; background: var(--c);
+    border: 2px solid rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 40px 10px color-mix(in oklab, var(--c) 60%, transparent);
+    transition: background-color .15s, opacity .15s, box-shadow .15s; mix-blend-mode: normal;
+  }
+  #blob.on { opacity: .92; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 14px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg button { background: none; border: 0; color: var(--muted); padding: 6px 12px; font: inherit; cursor: pointer; }
+  .seg button.active { background: #34353f; color: var(--ink); }
+  .seg button:disabled { opacity: .4; cursor: not-allowed; }
+  label.chk { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); cursor: pointer; }
+  textarea { width: 100%; min-height: 96px; resize: vertical; background: #15161a; color: var(--ink); border: 1px solid var(--line);
+             border-radius: 10px; padding: 10px 12px; font: 14px/1.5 inherit; }
+  button.go { background: var(--ink); color: #15161a; border: 0; border-radius: 9px; padding: 8px 16px; font: 600 14px inherit; cursor: pointer; }
+  button.go:disabled { opacity: .5; }
+  .samples { display: flex; flex-wrap: wrap; gap: 6px; }
+  .samples button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 99px; padding: 3px 10px; font: 12px inherit; cursor: pointer; }
+  .samples button:hover { color: var(--ink); border-color: var(--muted); }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  #status { color: var(--muted); font-size: 13px; }
+  aside h2 { font: 600 12px/1 inherit; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; }
+  #word { font: 28px/1.2 Georgia, serif; min-height: 34px; overflow-wrap: anywhere; }
+  #verdict { display: flex; align-items: center; gap: 8px; margin: 8px 0 16px; color: var(--muted); min-height: 24px; }
+  .sw { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); flex: none; }
+  .bar { display: grid; grid-template-columns: 58px 1fr 44px; gap: 8px; align-items: center; font-size: 13px; margin: 5px 0; }
+  .bar .track { height: 10px; border-radius: 5px; background: #2a2b33; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 5px; width: 0; transition: width .15s; outline: 1px solid rgba(255,255,255,.18); outline-offset: -1px; }
+  .bar .v { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .section { margin-top: 20px; }
+  #feats a { color: var(--ink); text-decoration: none; display: block; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.35; }
+  #feats a:hover .lab { text-decoration: underline; }
+  #feats .top { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #feats .cb { height: 4px; border-radius: 2px; margin-top: 4px; min-width: 2px; }
+  #feats .neg .cb { background: var(--muted) !important; opacity: .6; }
+  #split { margin-bottom: 8px; }
+  .hint { color: var(--muted); font-size: 13px; }
+  details { margin-top: 20px; color: var(--muted); font-size: 13px; }
+  details table { border-collapse: collapse; margin-top: 8px; }
+  details td, details th { padding: 2px 10px 2px 0; text-align: left; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="blob"></div>
+<header>
+  <h1>The Color of Language</h1>
+  <span class="meta" id="meta">loading model…</span>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <div class="controls">
+        <label class="chk"><input type="checkbox" id="paint"> Paint every word</label>
+        <span class="hint">Move the cursor over the text.</span>
+      </div>
+      <div id="stage"></div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <textarea id="input" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="go" id="go">Colorize</button>
+        <span id="status"></span>
+      </div>
+      <div class="row samples" id="samples"></div>
+    </div>
+  </section>
+  <aside class="card">
+    <h2>Under the cursor</h2>
+    <div id="word">—</div>
+    <div id="verdict"></div>
+    <div id="bars"></div>
+    <div class="section" id="whysec" hidden>
+      <h2>Why this color</h2>
+      <div id="split" class="hint"></div>
+      <div id="feats"></div>
+    </div>
+    <details id="about"><summary>How this is measured</summary><div id="aboutbody"></div></details>
+  </aside>
+</main>
+<script>
+const SAMPLES = {
+  "Concrete": "The firetruck screamed past a field of sunflowers while a crow watched from the snow-covered barn. She ate a banana, then a plum, and washed it down with coffee.",
+  "Abstract": "Monday is full of jealousy and envy. Tuesday tastes like hope. Anger, sadness, joy, death, love, money, silence, danger, innocence, royalty, and wisdom each have a mood of their own.",
+  "Poem": "I wandered lonely as a cloud\nThat floats on high o'er vales and hills,\nWhen all at once I saw a crowd,\nA host, of golden daffodils;",
+  "Numbers & letters": "A B C D E F G. One, two, three, four, five, six, seven, eight, nine, ten. January, April, July, October.",
+};
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+let info = null, words = [], current = null;
+const labels = new Map();   // feature index -> Neuronpedia description (null = none available)
+
+// A word's reading is taken from its final token, which is the only one that has seen the whole word.
+function reading(word) {
+  const t = word.tokens[word.tokens.length - 1];
+  const n = info.colors.length;
+  const p = t.probe, top = p.indexOf(Math.max(...p));
+  return { dist: p, top, strength: Math.max(0, (p[top] - 1 / n) / (1 - 1 / n)), fmt: v => (v * 100).toFixed(0) + "%", max: 1, why: t.why };
+}
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// The probe's score for the word's color, split into the SAE features that fired on it.
+function renderWhy(r) {
+  const why = r.why;
+  $("#whysec").hidden = !why;
+  if (!why) return;
+  const color = info.colors[r.top], sgn = v => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(2);
+  $("#split").innerHTML = `Score for ${color.name} <b style="color:var(--ink)">${why.logit.toFixed(2)}</b>
+    = ${sgn(why.features)} from the ${why.n_active} SAE features active here, ${sgn(why.constant)} baseline, ${sgn(why.unexplained)} the SAE misses. Largest contributions:`;
+  const scale = Math.max(...why.top.map(f => Math.abs(f.contrib)), 1e-6);
+  $("#feats").innerHTML = why.top.map(f => {
+    const lab = labels.get(f.index);
+    return `<a class="${f.contrib < 0 ? "neg" : ""}" target="_blank" rel="noopener" href="https://www.neuronpedia.org/${info.decomp.neuronpedia}/${f.index}">
+      <div class="top"><span>#${f.index}</span><span>${f.contrib > 0 ? "+" : "−"}${Math.abs(f.contrib).toFixed(2)}</span></div>
+      <div class="lab">${lab === undefined ? "…" : lab ? esc(lab) : "(no description)"}</div>
+      <div class="cb" style="width:${100 * Math.abs(f.contrib) / scale}%;background:${color.hex}"></div></a>`;
+  }).join("") || `<span class="hint">No active feature pushes toward ${color.name}.</span>`;
+  const missing = why.top.map(f => f.index).filter(i => !labels.has(i));
+  if (missing.length) fetchLabels(missing);
+}
+
+let labelTimer = null, wanted = new Set();
+function fetchLabels(ids) {
+  ids.forEach(i => wanted.add(i));
+  clearTimeout(labelTimer);
+  labelTimer = setTimeout(async () => {     // wait until the cursor rests on a word
+    const batch = [...wanted]; wanted = new Set();
+    try {
+      const res = await (await fetch("/api/labels", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids: batch }) })).json();
+      for (const [i, lab] of Object.entries(res)) labels.set(+i, lab);
+    } catch (e) { return; }
+    if (current !== null) renderWhy(reading(words[current]));
+  }, 250);
+}
+
+function render() {
+  const stage = $("#stage");
+  stage.textContent = "";
+  words.forEach((w, i) => {
+    const text = w.tokens.map(t => t.text).join("");
+    const lead = text.match(/^\s*/)[0];
+    if (lead) stage.append(lead);
+    const span = document.createElement("span");
+    span.className = "w"; span.dataset.i = i; span.textContent = text.slice(lead.length);
+    stage.append(span);
+  });
+  repaint();
+}
+
+function repaint() {
+  document.querySelectorAll(".w").forEach(span => {
+    const r = reading(words[+span.dataset.i]);
+    span.classList.toggle("has", r.top >= 0);
+    span.style.setProperty("--wc", r.top >= 0 ? info.colors[r.top].hex : "transparent");
+    span.style.setProperty("--ws", r.strength.toFixed(3));
+  });
+  if (current !== null) show(current);
+}
+
+function show(i) {
+  current = i;
+  const w = words[i], r = reading(w);
+  document.querySelectorAll(".w.hot").forEach(e => e.classList.remove("hot"));
+  document.querySelector(`.w[data-i="${i}"]`)?.classList.add("hot");
+  const hex = r.top >= 0 ? info.colors[r.top].hex : getComputedStyle(root).getPropertyValue("--bg");
+  root.style.setProperty("--c", hex);
+  root.style.setProperty("--strength", r.top >= 0 ? (0.25 + 0.75 * r.strength).toFixed(3) : 0);
+  $("#word").textContent = w.tokens.map(t => t.text).join("").trim() || "␣";
+  $("#verdict").innerHTML = r.top >= 0
+    ? `<span class="sw" style="background:${hex}"></span><b style="color:var(--ink)">${info.colors[r.top].name}</b> · ${r.fmt(r.dist[r.top])}` +
+      (w.tokens.length > 1 ? ` · ${w.tokens.length} tokens` : "")
+    : "no color feature active";
+  info.colors.forEach((c, k) => {
+    const row = $("#bars").children[k];
+    row.querySelector(".fill").style.width = Math.min(100, 100 * (r.dist[k] || 0) / r.max) + "%";
+    row.querySelector(".v").textContent = r.fmt(r.dist[k] || 0);
+  });
+  renderWhy(r);
+}
+
+async function colorize() {
+  const text = $("#input").value;
+  $("#go").disabled = true; $("#status").textContent = "running the model…";
+  try {
+    const res = await fetch("/api/colorize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+    if (!res.ok) throw new Error(res.status + " " + res.statusText);
+    const { tokens } = await res.json();
+    words = [];
+    for (const t of tokens) (words[t.word] ||= { tokens: [] }).tokens.push(t);
+    words = words.filter(Boolean);
+    current = null; render();
+    $("#status").textContent = `${tokens.length} tokens`;
+  } catch (e) { $("#status").textContent = "error: " + e.message; }
+  $("#go").disabled = false;
+}
+
+async function init() {
+  try { info = await (await fetch("/api/info")).json(); }
+  catch (e) { $("#meta").textContent = "could not reach the server: " + e.message; return; }
+  const p = info.probe, d = info.decomp;
+  $("#meta").textContent = `${info.model} · probe at layer ${p.layer}, ${(p.heldout_concept_acc * 100).toFixed(0)}% on unseen concepts (chance ${(100 / info.colors.length).toFixed(0)}%)`;
+  $("#bars").innerHTML = info.colors.map(c => `<div class="bar"><span>${c.name}</span><span class="track"><span class="fill" style="display:block;background:${c.hex}"></span></span><span class="v">–</span></div>`).join("");
+  $("#aboutbody").innerHTML =
+    `<p><b>Trained probe.</b> Logistic regression on the layer-${p.layer} residual stream, trained on ${p.n_concepts} concrete concepts with a typical color (no color words).
+     It names the right color for ${(p.heldout_concept_acc * 100).toFixed(0)}% of concepts it never saw; with shuffled labels it gets ${(p.shuffled_label_control_acc * 100).toFixed(0)}%.</p>` +
+    (d ? `<p><b>Why this color.</b> The probe's score is linear, so it splits exactly into one term per sparse-autoencoder feature that fired on the word
+     (<code>${d.neuronpedia}</code>), plus a remainder the SAE does not capture. Only features above their firing threshold count. Descriptions are Neuronpedia's automatic labels and can be wrong.</p>` : "") +
+    `<p>The probe always outputs a distribution, even for “the”. Treat low-confidence readings as noise.</p>`;
+  for (const [name, text] of Object.entries(SAMPLES)) {
+    const b = document.createElement("button"); b.textContent = name;
+    b.onclick = () => { $("#input").value = text; colorize(); };
+    $("#samples").append(b);
+  }
+  $("#input").value = SAMPLES.Concrete;
+  colorize();
+}
+
+$("#go").onclick = colorize;
+$("#input").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) colorize(); });
+$("#paint").onchange = e => document.body.classList.toggle("paint", e.target.checked);
+const stage = $("#stage"), blob = $("#blob");
+stage.addEventListener("mousemove", e => {
+  blob.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+  blob.classList.add("on");
+  const span = e.target.closest(".w");
+  if (span && +span.dataset.i !== current) show(+span.dataset.i);
+});
+stage.addEventListener("mouseleave", () => blob.classList.remove("on"));
+init();
+</script>
+</body>
+</html>

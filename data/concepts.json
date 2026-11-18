@@ -1,0 +1,76 @@
+{
+  "_note": "Concrete concepts with a prototypical color. Color words themselves are deliberately excluded (they are a held-out transfer test). Categories (food, animals, plants, minerals, objects, nature) are mixed within every color so a probe cannot solve the task from category alone.",
+  "red": [
+    "firetruck", "apple", "rose", "blood", "tomato", "strawberry", "cherry", "ruby", "lobster",
+    "ladybug", "brick", "ketchup", "lipstick", "cardinal", "raspberry", "stop sign", "poppy",
+    "chili pepper", "cranberry", "fire hydrant", "heart", "lava", "crab", "radish", "barn",
+    "Mars", "pomegranate", "fire extinguisher", "paprika", "devil", "fire engine", "hot sauce"
+  ],
+  "orange": [
+    "carrot", "pumpkin", "tangerine", "basketball", "traffic cone", "goldfish", "tiger",
+    "apricot", "sweet potato", "cantaloupe", "marmalade", "clementine", "papaya",
+    "monarch butterfly", "fox", "cheddar", "rust", "persimmon", "mango", "orangutan",
+    "clownfish", "kumquat", "yam", "life jacket", "butternut squash", "nectarine", "ember",
+    "jack-o'-lantern", "marigold", "campfire"
+  ],
+  "yellow": [
+    "banana", "lemon", "sun", "sunflower", "canary", "taxi", "school bus", "butter", "corn",
+    "mustard", "daffodil", "dandelion", "egg yolk", "rubber duck", "honey", "bumblebee",
+    "pineapple", "cheese", "chick", "custard", "sponge", "hay", "straw", "sulfur",
+    "buttercup", "sticky note", "lightning", "turmeric", "omelet", "highlighter", "bulldozer"
+  ],
+  "green": [
+    "grass", "frog", "lime", "emerald", "broccoli", "spinach", "cucumber", "lettuce", "leaf",
+    "pea", "moss", "fern", "cactus", "avocado", "kiwi", "celery", "zucchini", "shamrock",
+    "pine tree", "jade", "basil", "kale", "alligator", "grasshopper", "lizard", "pickle",
+    "mint", "seaweed", "parsley", "jungle", "clover", "asparagus"
+  ],
+  "blue": [
+    "sky", "ocean", "blueberry", "sapphire", "jeans", "denim", "sea", "lake", "swimming pool",
+    "peacock", "Neptune", "water", "wave", "river", "lagoon", "cornflower", "Smurf",
+    "lapis lazuli", "cobalt", "raindrop", "pond", "bay", "aquarium", "tide", "rain", "fjord",
+    "Uranus", "hydrangea", "police uniform", "glacier"
+  ],
+  "purple": [
+    "grape", "eggplant", "plum", "lavender", "amethyst", "lilac", "orchid", "iris", "wisteria",
+    "beet", "fig", "thistle", "crocus", "lupine", "mulberry", "acai", "grape juice",
+    "grape jelly", "heather", "petunia", "pansy", "bruise", "taro", "ube", "boysenberry",
+    "elderberry", "wine", "hyacinth", "aubergine", "wizard robe"
+  ],
+  "pink": [
+    "flamingo", "piglet", "bubblegum", "cotton candy", "cherry blossom", "salmon", "peony",
+    "carnation", "pig", "shrimp", "ballet slipper", "tutu", "tongue", "gums",
+    "strawberry milkshake", "Barbie", "peach", "grapefruit", "ham", "prawn", "blush",
+    "earthworm", "hibiscus", "azalea", "lotus", "conch shell", "piggy bank", "guava",
+    "taffy", "camellia", "valentine"
+  ],
+  "brown": [
+    "chocolate", "coffee", "bear", "wood", "mud", "soil", "dirt", "acorn", "chestnut",
+    "walnut", "hazelnut", "cinnamon", "cocoa", "leather", "potato", "bark", "tree trunk",
+    "cardboard", "beaver", "coconut", "pretzel", "gravy", "peanut", "almond", "toast",
+    "saddle", "log", "espresso", "caramel", "moose", "otter", "burlap", "cork", "molasses",
+    "pinecone", "sparrow", "deer", "twig"
+  ],
+  "black": [
+    "coal", "crow", "raven", "night", "tar", "ink", "panther", "tire", "charcoal", "licorice",
+    "shadow", "bat", "soot", "asphalt", "obsidian", "tuxedo", "top hat", "spider", "ant",
+    "gorilla", "vinyl record", "oil", "pupil", "chalkboard", "hearse", "cauldron", "ebony",
+    "limousine", "ninja", "witch hat", "bowling ball", "hockey puck", "caviar", "mascara",
+    "tarmac"
+  ],
+  "white": [
+    "snow", "milk", "cloud", "cotton", "swan", "salt", "sugar", "flour", "polar bear", "dove",
+    "pearl", "ivory", "tooth", "bone", "chalk", "paper", "ghost", "igloo", "snowman", "rice",
+    "marshmallow", "wedding dress", "cream", "daisy", "lily", "napkin", "tissue", "yogurt",
+    "mayonnaise", "seagull", "lab coat", "snowflake", "cauliflower", "tofu", "mozzarella",
+    "avalanche", "blizzard", "skull", "skeleton", "bandage", "golf ball", "porcelain", "egret"
+  ],
+  "gray": [
+    "elephant", "stone", "ash", "concrete", "fog", "mouse", "steel", "rock", "wolf",
+    "storm cloud", "rhino", "dolphin", "pigeon", "cement", "gravel", "pebble", "slate",
+    "granite", "iron", "lead", "pewter", "smoke", "koala", "donkey", "seal", "shark",
+    "squirrel", "battleship", "pavement", "sidewalk", "aluminum", "tin", "mist", "anvil",
+    "nail", "boulder", "tombstone", "armor", "hippo", "dust", "rat", "manatee", "duct tape",
+    "graphite", "cinder block", "wrench"
+  ]
+}

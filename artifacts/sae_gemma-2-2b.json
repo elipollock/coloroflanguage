@@ -1,0 +1,763 @@
+{
+  "model": "gemma-2-2b",
+  "layer": 8,
+  "sae": "google/gemma-scope-2b-pt-res/layer_7/width_16k/average_l0_69",
+  "canonical": false,
+  "neuronpedia": "gemma-2-2b/7-gemmascope-res-16k",
+  "explained_variance": 0.7393703460693359,
+  "heldout_concept_acc": 0.24338624338624337,
+  "heldout_fired_frac": 0.8571428571428571,
+  "heldout_acc_when_fired": 0.2839506172839506,
+  "top_k": 4,
+  "n_features": 35,
+  "features": {
+    "red": [
+      {
+        "index": 10018,
+        "dprime": 0.6582468152046204,
+        "mean_in": 1.2127639055252075,
+        "mean_out": 0.038547925651073456,
+        "coverage_in": 0.28125,
+        "coverage_out": 0.005780346820809248,
+        "act_on_color_word": 36.135009765625,
+        "top_concepts": [
+          "ruby",
+          "tangerine",
+          "rose",
+          "lipstick",
+          "blush",
+          "brick",
+          "tomato",
+          "ketchup"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10018",
+        "neuronpedia_explanation": "terms related to the color red"
+      },
+      {
+        "index": 1921,
+        "dprime": 0.3000353276729584,
+        "mean_in": 0.671974241733551,
+        "mean_out": 0.2251017987728119,
+        "coverage_in": 0.1875,
+        "coverage_out": 0.0838150289017341,
+        "act_on_color_word": 3.9518370628356934,
+        "top_concepts": [
+          "grape juice",
+          "ketchup",
+          "napkin",
+          "blood",
+          "mud",
+          "lab coat",
+          "egg yolk",
+          "grape jelly"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1921",
+        "neuronpedia_explanation": "references to bodily fluids, particularly blood stains and their implications in forensic contexts"
+      },
+      {
+        "index": 14236,
+        "dprime": 0.2239915430545807,
+        "mean_in": 0.2476840317249298,
+        "mean_out": 0.08032409846782684,
+        "coverage_in": 0.15625,
+        "coverage_out": 0.05202312138728324,
+        "act_on_color_word": 0.5430828332901001,
+        "top_concepts": [
+          "poppy",
+          "shamrock",
+          "seagull",
+          "thistle",
+          "cauldron",
+          "pine tree",
+          "sunflower",
+          "jack-o'-lantern"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/14236",
+        "neuronpedia_explanation": "keywords and phrases related to national identity and patriotism"
+      }
+    ],
+    "orange": [
+      {
+        "index": 10141,
+        "dprime": 0.4863402247428894,
+        "mean_in": 1.248422384262085,
+        "mean_out": 0.08994397521018982,
+        "coverage_in": 0.2,
+        "coverage_out": 0.04310344827586207,
+        "act_on_color_word": 3.5203402042388916,
+        "top_concepts": [
+          "pumpkin",
+          "jack-o'-lantern",
+          "butternut squash",
+          "leaf",
+          "apple",
+          "sunflower",
+          "persimmon",
+          "cornflower"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10141",
+        "neuronpedia_explanation": " dates and months mentioned in the text"
+      },
+      {
+        "index": 2555,
+        "dprime": 0.3949410319328308,
+        "mean_in": 0.19999700784683228,
+        "mean_out": 0.01853940635919571,
+        "coverage_in": 0.16666666666666666,
+        "coverage_out": 0.014367816091954023,
+        "act_on_color_word": 0.9423253536224365,
+        "top_concepts": [
+          "avocado",
+          "apricot",
+          "almond",
+          "tangerine",
+          "clementine",
+          "walnut",
+          "lilac",
+          "carrot"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/2555",
+        "neuronpedia_explanation": " references to locations and entities associated with Los Angeles"
+      },
+      {
+        "index": 4202,
+        "dprime": 0.3409128487110138,
+        "mean_in": 0.23847371339797974,
+        "mean_out": 0.0019385277992114425,
+        "coverage_in": 0.13333333333333333,
+        "coverage_out": 0.0028735632183908046,
+        "act_on_color_word": 13.165037155151367,
+        "top_concepts": [
+          "tangerine",
+          "cantaloupe",
+          "gorilla",
+          "apricot",
+          "clementine"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/4202",
+        "neuronpedia_explanation": "references to bonuses and rewards in various contexts"
+      },
+      {
+        "index": 1972,
+        "dprime": 0.09976934641599655,
+        "mean_in": 0.2472333312034607,
+        "mean_out": 0.15083526074886322,
+        "coverage_in": 0.1,
+        "coverage_out": 0.031609195402298854,
+        "act_on_color_word": 10.58207893371582,
+        "top_concepts": [
+          "obsidian",
+          "otter",
+          "orchid",
+          "ocean",
+          "oil",
+          "apricot",
+          "kumquat",
+          "omelet"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1972",
+        "neuronpedia_explanation": " technical and computational terms related to programming and software"
+      }
+    ],
+    "yellow": [
+      {
+        "index": 2618,
+        "dprime": 0.6500255465507507,
+        "mean_in": 0.8557082414627075,
+        "mean_out": 0.02502679079771042,
+        "coverage_in": 0.3225806451612903,
+        "coverage_out": 0.011527377521613832,
+        "act_on_color_word": 37.12427520751953,
+        "top_concepts": [
+          "lemon",
+          "mustard",
+          "banana",
+          "lavender",
+          "sunflower",
+          "grapefruit",
+          "lightning",
+          "canary"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/2618",
+        "neuronpedia_explanation": "references to the color yellow in various contexts"
+      }
+    ],
+    "green": [
+      {
+        "index": 6589,
+        "dprime": 0.467148095369339,
+        "mean_in": 0.49318966269493103,
+        "mean_out": 0.0,
+        "coverage_in": 0.125,
+        "coverage_out": 0.0,
+        "act_on_color_word": 41.21358108520508,
+        "top_concepts": [
+          "emerald",
+          "mint",
+          "grass",
+          "lime"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/6589",
+        "neuronpedia_explanation": "references to environmentally friendly or sustainable products and practices"
+      },
+      {
+        "index": 3555,
+        "dprime": 0.4039041996002197,
+        "mean_in": 0.40614449977874756,
+        "mean_out": 0.048496443778276443,
+        "coverage_in": 0.15625,
+        "coverage_out": 0.028901734104046242,
+        "act_on_color_word": 6.776505947113037,
+        "top_concepts": [
+          "aquarium",
+          "jungle",
+          "ocean",
+          "emerald",
+          "Neptune",
+          "lizard",
+          "moss",
+          "koala"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/3555",
+        "neuronpedia_explanation": " keywords and phrases related to environmental issues and ecological concepts"
+      },
+      {
+        "index": 3658,
+        "dprime": 0.3230900764465332,
+        "mean_in": 0.25111517310142517,
+        "mean_out": 0.002228031400591135,
+        "coverage_in": 0.125,
+        "coverage_out": 0.005780346820809248,
+        "act_on_color_word": 0.763896107673645,
+        "top_concepts": [
+          "grass",
+          "grasshopper",
+          "lime",
+          "emerald",
+          "devil",
+          "carrot"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/3658",
+        "neuronpedia_explanation": "themes related to jealousy and envy"
+      },
+      {
+        "index": 6316,
+        "dprime": 0.3004971146583557,
+        "mean_in": 0.5707374811172485,
+        "mean_out": 0.2128438800573349,
+        "coverage_in": 0.25,
+        "coverage_out": 0.07803468208092486,
+        "act_on_color_word": 0.6664266586303711,
+        "top_concepts": [
+          "tofu",
+          "acai",
+          "yogurt",
+          "almond",
+          "flour",
+          "lettuce",
+          "kale",
+          "cauliflower"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/6316",
+        "neuronpedia_explanation": "references to dietary restrictions, specifically vegan and gluten-free diets"
+      }
+    ],
+    "blue": [
+      {
+        "index": 15516,
+        "dprime": 0.7372279167175293,
+        "mean_in": 1.5583453178405762,
+        "mean_out": 0.0023584789596498013,
+        "coverage_in": 0.26666666666666666,
+        "coverage_out": 0.0028735632183908046,
+        "act_on_color_word": 41.54419708251953,
+        "top_concepts": [
+          "blueberry",
+          "denim",
+          "sapphire",
+          "jeans",
+          "lapis lazuli",
+          "cobalt",
+          "cornflower",
+          "Smurf"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/15516",
+        "neuronpedia_explanation": "references to the color blue"
+      },
+      {
+        "index": 7450,
+        "dprime": 0.3326079845428467,
+        "mean_in": 0.6634861826896667,
+        "mean_out": 0.11413129419088364,
+        "coverage_in": 0.23333333333333334,
+        "coverage_out": 0.06321839080459771,
+        "act_on_color_word": 0.8625112771987915,
+        "top_concepts": [
+          "swimming pool",
+          "life jacket",
+          "Barbie",
+          "charcoal",
+          "campfire",
+          "sea",
+          "sun",
+          "cotton candy"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/7450",
+        "neuronpedia_explanation": "references to summer experiences and outdoor activities"
+      },
+      {
+        "index": 10259,
+        "dprime": 0.26736366748809814,
+        "mean_in": 0.3122435212135315,
+        "mean_out": 0.0936107411980629,
+        "coverage_in": 0.13333333333333333,
+        "coverage_out": 0.08045977011494253,
+        "act_on_color_word": 0.8494998216629028,
+        "top_concepts": [
+          "gums",
+          "glacier",
+          "Uranus",
+          "carrot",
+          "wrench",
+          "firetruck",
+          "skeleton",
+          "bruise"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10259",
+        "neuronpedia_explanation": "terms and phrases related to politics and governance"
+      },
+      {
+        "index": 11198,
+        "dprime": 0.1806749701499939,
+        "mean_in": 0.08302049338817596,
+        "mean_out": 0.03736692667007446,
+        "coverage_in": 0.1,
+        "coverage_out": 0.05459770114942529,
+        "act_on_color_word": 1.0450667142868042,
+        "top_concepts": [
+          "paper",
+          "tide",
+          "rust",
+          "hockey puck",
+          "oil",
+          "blood",
+          "steel",
+          "cloud"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/11198",
+        "neuronpedia_explanation": " programming syntax and structure elements in code snippets"
+      }
+    ],
+    "purple": [
+      {
+        "index": 9338,
+        "dprime": 0.6139914393424988,
+        "mean_in": 2.9363529682159424,
+        "mean_out": 0.6450000405311584,
+        "coverage_in": 0.43333333333333335,
+        "coverage_out": 0.06321839080459771,
+        "act_on_color_word": 3.5733213424682617,
+        "top_concepts": [
+          "cornflower",
+          "rose",
+          "carnation",
+          "camellia",
+          "cherry blossom",
+          "daisy",
+          "pansy",
+          "crocus"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9338",
+        "neuronpedia_explanation": " terms related to flowers and floral arrangements"
+      },
+      {
+        "index": 8270,
+        "dprime": 0.4496516287326813,
+        "mean_in": 0.31590601801872253,
+        "mean_out": 0.038334012031555176,
+        "coverage_in": 0.23333333333333334,
+        "coverage_out": 0.05459770114942529,
+        "act_on_color_word": 0.6126058101654053,
+        "top_concepts": [
+          "boysenberry",
+          "grape jelly",
+          "hibiscus",
+          "monarch butterfly",
+          "hydrangea",
+          "acai",
+          "nectarine",
+          "asparagus"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/8270",
+        "neuronpedia_explanation": "names of individuals and locations associated with political and social contexts"
+      },
+      {
+        "index": 9098,
+        "dprime": 0.2842618227005005,
+        "mean_in": 0.5888811349868774,
+        "mean_out": 0.23800304532051086,
+        "coverage_in": 0.2,
+        "coverage_out": 0.0603448275862069,
+        "act_on_color_word": 2.9041333198547363,
+        "top_concepts": [
+          "valentine",
+          "caviar",
+          "lava",
+          "avocado",
+          "avalanche",
+          "anvil",
+          "raven",
+          "aubergine"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9098",
+        "neuronpedia_explanation": "technical terms and abbreviations related to data, algorithms, and programming contexts"
+      },
+      {
+        "index": 7714,
+        "dprime": 0.1508447378873825,
+        "mean_in": 0.1463736891746521,
+        "mean_out": 0.09027099609375,
+        "coverage_in": 0.16666666666666666,
+        "coverage_out": 0.08620689655172414,
+        "act_on_color_word": 0.726920485496521,
+        "top_concepts": [
+          "Mars",
+          "Smurf",
+          "cheese",
+          "shamrock",
+          "chocolate",
+          "acai",
+          "ember",
+          "caviar"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/7714",
+        "neuronpedia_explanation": "structured data elements or components typically associated with GUI frameworks or specific programming settings"
+      }
+    ],
+    "pink": [
+      {
+        "index": 10374,
+        "dprime": 0.5555283427238464,
+        "mean_in": 1.1074247360229492,
+        "mean_out": 0.11830686777830124,
+        "coverage_in": 0.25806451612903225,
+        "coverage_out": 0.069164265129683,
+        "act_on_color_word": 4.760540962219238,
+        "top_concepts": [
+          "piglet",
+          "blush",
+          "tutu",
+          "witch hat",
+          "koala",
+          "clover",
+          "ladybug",
+          "daisy"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10374",
+        "neuronpedia_explanation": "elements that express cuteness or admiration"
+      },
+      {
+        "index": 7865,
+        "dprime": 0.47076478600502014,
+        "mean_in": 0.285927951335907,
+        "mean_out": 0.01817208342254162,
+        "coverage_in": 0.1935483870967742,
+        "coverage_out": 0.025936599423631124,
+        "act_on_color_word": 1.2583012580871582,
+        "top_concepts": [
+          "bubblegum",
+          "yogurt",
+          "blush",
+          "gums",
+          "mint",
+          "mascara",
+          "guava",
+          "Barbie"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/7865",
+        "neuronpedia_explanation": "terms and concepts related to reproductive health and family planning"
+      },
+      {
+        "index": 9108,
+        "dprime": 0.44145816564559937,
+        "mean_in": 0.7191118597984314,
+        "mean_out": 0.046469904482364655,
+        "coverage_in": 0.1935483870967742,
+        "coverage_out": 0.05187319884726225,
+        "act_on_color_word": 2.1304311752319336,
+        "top_concepts": [
+          "bubblegum",
+          "cotton candy",
+          "Barbie",
+          "traffic cone",
+          "grape jelly",
+          "marshmallow",
+          "gums",
+          "poppy"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9108",
+        "neuronpedia_explanation": "elements related to clich\u00e9s and predictable tropes in media or storytelling"
+      },
+      {
+        "index": 4068,
+        "dprime": 0.41174954175949097,
+        "mean_in": 0.6201980710029602,
+        "mean_out": 0.15677781403064728,
+        "coverage_in": 0.3548387096774194,
+        "coverage_out": 0.0893371757925072,
+        "act_on_color_word": 5.029041290283203,
+        "top_concepts": [
+          "wedding dress",
+          "Barbie",
+          "lipstick",
+          "clementine",
+          "chick",
+          "ladybug",
+          "bubblegum",
+          "witch hat"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/4068",
+        "neuronpedia_explanation": "references to female characters, particularly queens and their attributes or actions"
+      }
+    ],
+    "brown": [
+      {
+        "index": 15273,
+        "dprime": 0.5985392332077026,
+        "mean_in": 2.2985408306121826,
+        "mean_out": 0.10235811024904251,
+        "coverage_in": 0.2894736842105263,
+        "coverage_out": 0.03235294117647059,
+        "act_on_color_word": 0.7757700085639954,
+        "top_concepts": [
+          "tree trunk",
+          "wood",
+          "walnut",
+          "ebony",
+          "log",
+          "bark",
+          "twig",
+          "acorn"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/15273",
+        "neuronpedia_explanation": "references to compositions, properties, and applications of wood and forestry-related materials"
+      },
+      {
+        "index": 4080,
+        "dprime": 0.38224202394485474,
+        "mean_in": 0.3709579110145569,
+        "mean_out": 0.07075188308954239,
+        "coverage_in": 0.13157894736842105,
+        "coverage_out": 0.058823529411764705,
+        "act_on_color_word": 1.247344970703125,
+        "top_concepts": [
+          "cinder block",
+          "cardboard",
+          "mud",
+          "donkey",
+          "pansy",
+          "twig",
+          "pewter",
+          "burlap"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/4080",
+        "neuronpedia_explanation": "negative descriptors related to performance and potential failures"
+      },
+      {
+        "index": 1004,
+        "dprime": 0.2594371438026428,
+        "mean_in": 1.393683671951294,
+        "mean_out": 0.09458949416875839,
+        "coverage_in": 0.15789473684210525,
+        "coverage_out": 0.023529411764705882,
+        "act_on_color_word": 9.158717155456543,
+        "top_concepts": [
+          "wood",
+          "bone",
+          "stone",
+          "smoke",
+          "bark",
+          "ebony",
+          "leather",
+          "twig"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1004",
+        "neuronpedia_explanation": "references to wood and its various uses or contexts"
+      },
+      {
+        "index": 1402,
+        "dprime": 0.1760953664779663,
+        "mean_in": 0.1992446780204773,
+        "mean_out": 0.10005742311477661,
+        "coverage_in": 0.18421052631578946,
+        "coverage_out": 0.05,
+        "act_on_color_word": 1.333945870399475,
+        "top_concepts": [
+          "pewter",
+          "heather",
+          "fox",
+          "pigeon",
+          "asparagus",
+          "salmon",
+          "cork",
+          "top hat"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1402",
+        "neuronpedia_explanation": "terms related to shotgun shooting and hunting"
+      }
+    ],
+    "black": [
+      {
+        "index": 9955,
+        "dprime": 0.4067205786705017,
+        "mean_in": 0.3764912188053131,
+        "mean_out": 0.008841088972985744,
+        "coverage_in": 0.11428571428571428,
+        "coverage_out": 0.014577259475218658,
+        "act_on_color_word": 1.2847017049789429,
+        "top_concepts": [
+          "ebony",
+          "gorilla",
+          "panther",
+          "cotton",
+          "pupil",
+          "dove",
+          "swimming pool",
+          "orangutan"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9955",
+        "neuronpedia_explanation": "references to racial inequality and civil rights issues"
+      }
+    ],
+    "white": [
+      {
+        "index": 1546,
+        "dprime": 0.3222048878669739,
+        "mean_in": 0.8565617799758911,
+        "mean_out": 0.2216537892818451,
+        "coverage_in": 0.16279069767441862,
+        "coverage_out": 0.05970149253731343,
+        "act_on_color_word": 0.8517279624938965,
+        "top_concepts": [
+          "snowman",
+          "piggy bank",
+          "Barbie",
+          "skull",
+          "rubber duck",
+          "porcelain",
+          "Smurf",
+          "jack-o'-lantern"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1546",
+        "neuronpedia_explanation": " technical terms related to imaging and data analysis"
+      },
+      {
+        "index": 5158,
+        "dprime": 0.035366106778383255,
+        "mean_in": 0.5811581611633301,
+        "mean_out": 0.5154286623001099,
+        "coverage_in": 0.13953488372093023,
+        "coverage_out": 0.09850746268656717,
+        "act_on_color_word": 7.505454063415527,
+        "top_concepts": [
+          "walnut",
+          "wolf",
+          "wrench",
+          "wisteria",
+          "swan",
+          "earthworm",
+          "wave",
+          "twig"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/5158",
+        "neuronpedia_explanation": "elements related to programming and software development"
+      }
+    ],
+    "gray": [
+      {
+        "index": 4806,
+        "dprime": 0.6098557114601135,
+        "mean_in": 3.095332622528076,
+        "mean_out": 0.07927186787128448,
+        "coverage_in": 0.30434782608695654,
+        "coverage_out": 0.02108433734939759,
+        "act_on_color_word": 1.275024175643921,
+        "top_concepts": [
+          "steel",
+          "iron",
+          "aluminum",
+          "rust",
+          "pewter",
+          "tin",
+          "concrete",
+          "anvil"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/4806",
+        "neuronpedia_explanation": " references to various types of metals and their applications or properties"
+      },
+      {
+        "index": 12435,
+        "dprime": 0.3161136209964752,
+        "mean_in": 0.528750479221344,
+        "mean_out": 0.06529732048511505,
+        "coverage_in": 0.13043478260869565,
+        "coverage_out": 0.05120481927710843,
+        "act_on_color_word": 0.6640220880508423,
+        "top_concepts": [
+          "armor",
+          "cinder block",
+          "cork",
+          "igloo",
+          "aluminum",
+          "cardboard",
+          "police uniform",
+          "battleship"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/12435",
+        "neuronpedia_explanation": "references to layers, barriers, or materials and their thickness or density in various contexts"
+      },
+      {
+        "index": 3802,
+        "dprime": 0.27430856227874756,
+        "mean_in": 0.07376159727573395,
+        "mean_out": 0.027912108227610588,
+        "coverage_in": 0.13043478260869565,
+        "coverage_out": 0.05120481927710843,
+        "act_on_color_word": 1.1103729009628296,
+        "top_concepts": [
+          "skeleton",
+          "rust",
+          "mouse",
+          "prawn",
+          "shark",
+          "bat",
+          "battleship",
+          "cucumber"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/3802",
+        "neuronpedia_explanation": "programming constructs and elements associated with class and method definitions"
+      },
+      {
+        "index": 15240,
+        "dprime": 0.12359920889139175,
+        "mean_in": 0.2360345870256424,
+        "mean_out": 0.13890975713729858,
+        "coverage_in": 0.10869565217391304,
+        "coverage_out": 0.07530120481927711,
+        "act_on_color_word": 3.8500494956970215,
+        "top_concepts": [
+          "fjord",
+          "moose",
+          "zucchini",
+          "flour",
+          "aluminum",
+          "molasses",
+          "mayonnaise",
+          "anvil"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/15240",
+        "neuronpedia_explanation": "words related to names and surnames, particularly those with accents and diacritics"
+      }
+    ]
+  }
+}

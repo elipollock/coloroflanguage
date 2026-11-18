@@ -1,0 +1,244 @@
+{
+  "model": "gpt2",
+  "layer": 5,
+  "colors": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "blue",
+    "purple",
+    "pink",
+    "brown",
+    "black",
+    "white",
+    "gray"
+  ],
+  "C": 0.01,
+  "n_concepts": 378,
+  "n_prompts": 2268,
+  "majority_baseline": 0.12169312169312169,
+  "heldout_concept_acc": 0.30070546737213405,
+  "shuffled_label_control_acc": 0.10361552028218694,
+  "color_word_transfer_acc": 0.5227272727272727,
+  "per_color_recall": {
+    "red": 0.2916666666666667,
+    "orange": 0.18333333333333332,
+    "yellow": 0.13978494623655913,
+    "green": 0.3697916666666667,
+    "blue": 0.39444444444444443,
+    "purple": 0.3055555555555556,
+    "pink": 0.1935483870967742,
+    "brown": 0.33771929824561403,
+    "black": 0.18095238095238095,
+    "white": 0.32945736434108525,
+    "gray": 0.4855072463768116
+  },
+  "confusion": [
+    [
+      56,
+      17,
+      17,
+      6,
+      8,
+      20,
+      12,
+      6,
+      13,
+      4,
+      33
+    ],
+    [
+      12,
+      33,
+      2,
+      16,
+      3,
+      19,
+      21,
+      14,
+      18,
+      27,
+      15
+    ],
+    [
+      29,
+      14,
+      26,
+      13,
+      14,
+      1,
+      12,
+      18,
+      4,
+      36,
+      19
+    ],
+    [
+      1,
+      19,
+      16,
+      71,
+      12,
+      3,
+      17,
+      30,
+      2,
+      3,
+      18
+    ],
+    [
+      5,
+      5,
+      14,
+      6,
+      71,
+      13,
+      14,
+      0,
+      6,
+      29,
+      17
+    ],
+    [
+      13,
+      15,
+      5,
+      16,
+      6,
+      55,
+      35,
+      12,
+      13,
+      7,
+      3
+    ],
+    [
+      0,
+      17,
+      22,
+      19,
+      7,
+      36,
+      36,
+      1,
+      12,
+      17,
+      19
+    ],
+    [
+      5,
+      11,
+      15,
+      19,
+      2,
+      2,
+      15,
+      77,
+      6,
+      24,
+      52
+    ],
+    [
+      16,
+      5,
+      18,
+      1,
+      15,
+      6,
+      8,
+      17,
+      38,
+      31,
+      55
+    ],
+    [
+      6,
+      20,
+      23,
+      17,
+      21,
+      12,
+      9,
+      19,
+      22,
+      85,
+      24
+    ],
+    [
+      1,
+      6,
+      15,
+      7,
+      8,
+      7,
+      8,
+      25,
+      45,
+      20,
+      134
+    ]
+  ],
+  "per_layer": [
+    {
+      "layer": 0,
+      "heldout_concept_acc": 0.2777777777777778,
+      "color_word_transfer_acc": 0.5454545454545454
+    },
+    {
+      "layer": 1,
+      "heldout_concept_acc": 0.2508818342151676,
+      "color_word_transfer_acc": 0.6363636363636364
+    },
+    {
+      "layer": 2,
+      "heldout_concept_acc": 0.27204585537918874,
+      "color_word_transfer_acc": 0.5681818181818182
+    },
+    {
+      "layer": 3,
+      "heldout_concept_acc": 0.26763668430335097,
+      "color_word_transfer_acc": 0.5454545454545454
+    },
+    {
+      "layer": 4,
+      "heldout_concept_acc": 0.2892416225749559,
+      "color_word_transfer_acc": 0.4318181818181818
+    },
+    {
+      "layer": 5,
+      "heldout_concept_acc": 0.30070546737213405,
+      "color_word_transfer_acc": 0.5227272727272727
+    },
+    {
+      "layer": 6,
+      "heldout_concept_acc": 0.3011463844797178,
+      "color_word_transfer_acc": 0.4772727272727273
+    },
+    {
+      "layer": 7,
+      "heldout_concept_acc": 0.30335097001763667,
+      "color_word_transfer_acc": 0.3181818181818182
+    },
+    {
+      "layer": 8,
+      "heldout_concept_acc": 0.30158730158730157,
+      "color_word_transfer_acc": 0.38636363636363635
+    },
+    {
+      "layer": 9,
+      "heldout_concept_acc": 0.2976190476190476,
+      "color_word_transfer_acc": 0.4318181818181818
+    },
+    {
+      "layer": 10,
+      "heldout_concept_acc": 0.30687830687830686,
+      "color_word_transfer_acc": 0.36363636363636365
+    },
+    {
+      "layer": 11,
+      "heldout_concept_acc": 0.31261022927689597,
+      "color_word_transfer_acc": 0.4318181818181818
+    }
+  ]
+}

@@ -1,0 +1,1106 @@
+{
+  "model": "gpt2",
+  "layer": 5,
+  "sae": "jbloom/GPT2-Small-SAEs-Reformatted/blocks.5.hook_resid_pre",
+  "sae_layer": 5,
+  "sae_folder": "blocks.5.hook_resid_pre",
+  "neuronpedia": "gpt2-small/5-res-jb",
+  "summary": {
+    "probe_acc_on_these_prompts": 0.9964726631393298,
+    "features_only_acc": 0.9122574955908289,
+    "features_only_agreement_with_probe": 0.9135802469135802,
+    "residual_only_acc": 0.32407407407407407,
+    "mean_winning_logit": 4.470905303955078,
+    "mean_feature_part": 3.3786890506744385,
+    "mean_constant_part": 0.008421559818089008,
+    "mean_residual_part": 1.0837945938110352,
+    "mean_active_features": 56.847883597883595
+  },
+  "per_color": {
+    "red": [
+      {
+        "index": 774,
+        "mean_contribution": 0.16513806581497192,
+        "fires_on_share_of_color": 0.15625,
+        "top_concepts": [
+          "tomato",
+          "ketchup",
+          "strawberry",
+          "raspberry",
+          "cherry"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/774",
+        "label": "instances of the word \"tomato\""
+      },
+      {
+        "index": 122,
+        "mean_contribution": 0.14066672325134277,
+        "fires_on_share_of_color": 0.125,
+        "top_concepts": [
+          "hot sauce",
+          "ketchup",
+          "paprika",
+          "chili pepper"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/122",
+        "label": "references to different types of sauces and cooking instructions related to sauces"
+      },
+      {
+        "index": 2017,
+        "mean_contribution": 0.13000556826591492,
+        "fires_on_share_of_color": 0.125,
+        "top_concepts": [
+          "chili pepper",
+          "tomato",
+          "paprika",
+          "cherry"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/2017",
+        "label": "ingredients or items related to cooking/eating, particularly those associated with savory flavors"
+      },
+      {
+        "index": 9713,
+        "mean_contribution": 0.12221498042345047,
+        "fires_on_share_of_color": 0.03125,
+        "top_concepts": [
+          "blood"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/9713",
+        "label": "blood-related words and phrases"
+      },
+      {
+        "index": 21391,
+        "mean_contribution": 0.10929061472415924,
+        "fires_on_share_of_color": 0.15625,
+        "top_concepts": [
+          "cherry",
+          "ruby",
+          "raspberry",
+          "cranberry",
+          "strawberry"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/21391",
+        "label": "occurrences of the word \"cherry\""
+      },
+      {
+        "index": 19618,
+        "mean_contribution": 0.10719125717878342,
+        "fires_on_share_of_color": 0.125,
+        "top_concepts": [
+          "cranberry",
+          "strawberry",
+          "raspberry",
+          "poppy"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/19618",
+        "label": "names of streets or locations"
+      },
+      {
+        "index": 1978,
+        "mean_contribution": 0.1069440096616745,
+        "fires_on_share_of_color": 0.0625,
+        "top_concepts": [
+          "brick",
+          "cranberry"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/1978",
+        "label": "phrases related to bricks"
+      },
+      {
+        "index": 8181,
+        "mean_contribution": 0.10492309927940369,
+        "fires_on_share_of_color": 0.25,
+        "top_concepts": [
+          "strawberry",
+          "raspberry",
+          "cherry",
+          "cranberry",
+          "pomegranate",
+          "apple"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/8181",
+        "label": "fruit names"
+      }
+    ],
+    "orange": [
+      {
+        "index": 6896,
+        "mean_contribution": 0.11952972412109375,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "basketball"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/6896",
+        "label": "terms related to the sport of basketball"
+      },
+      {
+        "index": 17192,
+        "mean_contribution": 0.11457793414592743,
+        "fires_on_share_of_color": 0.06666666666666667,
+        "top_concepts": [
+          "clownfish",
+          "goldfish"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/17192",
+        "label": "mentions of fish"
+      },
+      {
+        "index": 3560,
+        "mean_contribution": 0.11240329593420029,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "rust"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/3560",
+        "label": "occurrences of the word \"Rust\""
+      },
+      {
+        "index": 17273,
+        "mean_contribution": 0.10743772983551025,
+        "fires_on_share_of_color": 0.1,
+        "top_concepts": [
+          "pumpkin",
+          "butternut squash",
+          "sweet potato"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/17273",
+        "label": "words related to specific types of fruits or vegetables"
+      },
+      {
+        "index": 2044,
+        "mean_contribution": 0.08752552419900894,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "persimmon"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/2044",
+        "label": "names or instances of a specific individual, possibly someone named Ammon"
+      },
+      {
+        "index": 21586,
+        "mean_contribution": 0.07128898054361343,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "papaya"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/21586",
+        "label": "references to specific geographic locations"
+      },
+      {
+        "index": 9340,
+        "mean_contribution": 0.06274612247943878,
+        "fires_on_share_of_color": 0.4666666666666667,
+        "top_concepts": [
+          "kumquat",
+          "tangerine",
+          "cantaloupe",
+          "marigold",
+          "clementine",
+          "apricot"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/9340",
+        "label": "words related to a controversial labor practice known as \"karoshi,\" which is linked to excessive work leading to serious health issues or even death"
+      },
+      {
+        "index": 23998,
+        "mean_contribution": 0.06098274886608124,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "tiger"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/23998",
+        "label": "mentions of the word \"Tiger\" with varying levels of specificity, including specific people, locations, and species"
+      }
+    ],
+    "yellow": [
+      {
+        "index": 6457,
+        "mean_contribution": 0.17433278262615204,
+        "fires_on_share_of_color": 0.0967741935483871,
+        "top_concepts": [
+          "honey",
+          "hay",
+          "pineapple"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/6457",
+        "label": "references to the word \"honey\""
+      },
+      {
+        "index": 20242,
+        "mean_contribution": 0.1610337197780609,
+        "fires_on_share_of_color": 0.03225806451612903,
+        "top_concepts": [
+          "school bus"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/20242",
+        "label": "mentions of buses"
+      },
+      {
+        "index": 2208,
+        "mean_contribution": 0.1600445955991745,
+        "fires_on_share_of_color": 0.06451612903225806,
+        "top_concepts": [
+          "straw",
+          "hay"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/2208",
+        "label": "references to objects such as straws and other similar physical objects"
+      },
+      {
+        "index": 2525,
+        "mean_contribution": 0.14806246757507324,
+        "fires_on_share_of_color": 0.03225806451612903,
+        "top_concepts": [
+          "taxi"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/2525",
+        "label": "references to taxi services and related terms"
+      },
+      {
+        "index": 4914,
+        "mean_contribution": 0.14463914930820465,
+        "fires_on_share_of_color": 0.03225806451612903,
+        "top_concepts": [
+          "butter"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/4914",
+        "label": "mentions and instructions related to the ingredient \"butter\""
+      },
+      {
+        "index": 3237,
+        "mean_contribution": 0.12407351285219193,
+        "fires_on_share_of_color": 0.0967741935483871,
+        "top_concepts": [
+          "banana",
+          "pineapple",
+          "bumblebee"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/3237",
+        "label": "phrases related to bananas"
+      },
+      {
+        "index": 19830,
+        "mean_contribution": 0.12405642122030258,
+        "fires_on_share_of_color": 0.03225806451612903,
+        "top_concepts": [
+          "sun"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/19830",
+        "label": "items related to the sun"
+      },
+      {
+        "index": 21000,
+        "mean_contribution": 0.1231900304555893,
+        "fires_on_share_of_color": 0.0967741935483871,
+        "top_concepts": [
+          "corn",
+          "mustard",
+          "chick"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/21000",
+        "label": "mentions of the word \"corn.\""
+      }
+    ],
+    "green": [
+      {
+        "index": 7036,
+        "mean_contribution": 0.40022027492523193,
+        "fires_on_share_of_color": 0.90625,
+        "top_concepts": [
+          "parsley",
+          "cucumber",
+          "celery",
+          "zucchini",
+          "asparagus",
+          "alligator"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/7036",
+        "label": "food ingredients, with a focus on specific fruits, nuts, and herbs"
+      },
+      {
+        "index": 14023,
+        "mean_contribution": 0.24721720814704895,
+        "fires_on_share_of_color": 0.125,
+        "top_concepts": [
+          "grass",
+          "moss",
+          "seaweed",
+          "cactus"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/14023",
+        "label": "references to the word \"grass\" at varying activations"
+      },
+      {
+        "index": 18264,
+        "mean_contribution": 0.23332761228084564,
+        "fires_on_share_of_color": 0.3125,
+        "top_concepts": [
+          "broccoli",
+          "spinach",
+          "zucchini",
+          "kale",
+          "avocado",
+          "lettuce"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/18264",
+        "label": "vegetables commonly used in cooking"
+      },
+      {
+        "index": 23033,
+        "mean_contribution": 0.22060154378414154,
+        "fires_on_share_of_color": 0.125,
+        "top_concepts": [
+          "leaf",
+          "spinach",
+          "moss",
+          "kale"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/23033",
+        "label": "instances of the word \"leaf\""
+      },
+      {
+        "index": 23762,
+        "mean_contribution": 0.1449776440858841,
+        "fires_on_share_of_color": 0.0625,
+        "top_concepts": [
+          "frog",
+          "lizard"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/23762",
+        "label": "mention of frogs or amphibians"
+      },
+      {
+        "index": 62,
+        "mean_contribution": 0.12682165205478668,
+        "fires_on_share_of_color": 0.28125,
+        "top_concepts": [
+          "broccoli",
+          "zucchini",
+          "lettuce",
+          "spinach",
+          "seaweed",
+          "asparagus"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/62",
+        "label": "mentions of various types of vegetables"
+      },
+      {
+        "index": 20602,
+        "mean_contribution": 0.12421294301748276,
+        "fires_on_share_of_color": 0.03125,
+        "top_concepts": [
+          "fern"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/20602",
+        "label": "words related to names that include 'ern'"
+      },
+      {
+        "index": 5210,
+        "mean_contribution": 0.0955686941742897,
+        "fires_on_share_of_color": 0.09375,
+        "top_concepts": [
+          "seaweed",
+          "lettuce",
+          "lime"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/5210",
+        "label": "mentions of the name \"Saeed\" in various contexts"
+      }
+    ],
+    "blue": [
+      {
+        "index": 1824,
+        "mean_contribution": 0.18549931049346924,
+        "fires_on_share_of_color": 0.1,
+        "top_concepts": [
+          "ocean",
+          "pond",
+          "sea"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/1824",
+        "label": "mentions of bodies of water, particularly oceans"
+      },
+      {
+        "index": 8702,
+        "mean_contribution": 0.17061731219291687,
+        "fires_on_share_of_color": 0.06666666666666667,
+        "top_concepts": [
+          "sea",
+          "ocean"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/8702",
+        "label": "mentions of words related to rising sea levels and their impact on various aspects of the environment"
+      },
+      {
+        "index": 21064,
+        "mean_contribution": 0.13922461867332458,
+        "fires_on_share_of_color": 0.06666666666666667,
+        "top_concepts": [
+          "wave",
+          "tide"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/21064",
+        "label": "instances of the word \"wave\""
+      },
+      {
+        "index": 7960,
+        "mean_contribution": 0.13193751871585846,
+        "fires_on_share_of_color": 0.06666666666666667,
+        "top_concepts": [
+          "tide",
+          "wave"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/7960",
+        "label": "words related to the concept of changing situations or trends"
+      },
+      {
+        "index": 8566,
+        "mean_contribution": 0.11879665404558182,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "fjord"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/8566",
+        "label": "words related to official announcements or statements"
+      },
+      {
+        "index": 16903,
+        "mean_contribution": 0.11823525279760361,
+        "fires_on_share_of_color": 0.23333333333333334,
+        "top_concepts": [
+          "river",
+          "lake",
+          "glacier",
+          "bay",
+          "lagoon",
+          "pond"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/16903",
+        "label": "references to a specific geographic feature - a river"
+      },
+      {
+        "index": 18493,
+        "mean_contribution": 0.10600105673074722,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "bay"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/18493",
+        "label": "mentions of locations or organizations with 'Bay' in their name"
+      },
+      {
+        "index": 2049,
+        "mean_contribution": 0.1029687449336052,
+        "fires_on_share_of_color": 0.06666666666666667,
+        "top_concepts": [
+          "sky",
+          "sea"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/2049",
+        "label": "references to the sky or things related to the sky"
+      }
+    ],
+    "purple": [
+      {
+        "index": 19618,
+        "mean_contribution": 0.2709640562534332,
+        "fires_on_share_of_color": 0.1,
+        "top_concepts": [
+          "elderberry",
+          "boysenberry",
+          "mulberry"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/19618",
+        "label": "names of streets or locations"
+      },
+      {
+        "index": 22543,
+        "mean_contribution": 0.2088218629360199,
+        "fires_on_share_of_color": 0.1,
+        "top_concepts": [
+          "wine",
+          "grape",
+          "grape juice"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/22543",
+        "label": "mentions and descriptions of wine"
+      },
+      {
+        "index": 15821,
+        "mean_contribution": 0.14807873964309692,
+        "fires_on_share_of_color": 0.8666666666666667,
+        "top_concepts": [
+          "acai",
+          "taro",
+          "ube",
+          "pansy",
+          "iris",
+          "hyacinth"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/15821",
+        "label": "adjectives that may be related to evaluation or classification"
+      },
+      {
+        "index": 8181,
+        "mean_contribution": 0.13259218633174896,
+        "fires_on_share_of_color": 0.23333333333333334,
+        "top_concepts": [
+          "grape",
+          "fig",
+          "plum",
+          "beet",
+          "boysenberry",
+          "elderberry"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/8181",
+        "label": "fruit names"
+      },
+      {
+        "index": 13376,
+        "mean_contribution": 0.13234908878803253,
+        "fires_on_share_of_color": 0.06666666666666667,
+        "top_concepts": [
+          "aubergine",
+          "lupine"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/13376",
+        "label": "words related to the term \"cine\" or \"cinema\""
+      },
+      {
+        "index": 19907,
+        "mean_contribution": 0.08203516900539398,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "lilac"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/19907",
+        "label": "locations or entities with the name containing \"Ac\""
+      },
+      {
+        "index": 9878,
+        "mean_contribution": 0.06888612359762192,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "taro"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/9878",
+        "label": "words related to the term \"aro\" occurring in various contexts"
+      },
+      {
+        "index": 13335,
+        "mean_contribution": 0.06825970858335495,
+        "fires_on_share_of_color": 0.03333333333333333,
+        "top_concepts": [
+          "acai"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/13335",
+        "label": "references to specific individuals or names, particularly those ending with 'ai'"
+      }
+    ],
+    "pink": [
+      {
+        "index": 11670,
+        "mean_contribution": 0.15570546686649323,
+        "fires_on_share_of_color": 0.06451612903225806,
+        "top_concepts": [
+          "hibiscus",
+          "lotus"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/11670",
+        "label": "phrases related to controversies or political figures"
+      },
+      {
+        "index": 19305,
+        "mean_contribution": 0.15268397331237793,
+        "fires_on_share_of_color": 0.06451612903225806,
+        "top_concepts": [
+          "bubblegum",
+          "gums"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/19305",
+        "label": "words related to the term \"sum\""
+      },
+      {
+        "index": 16514,
+        "mean_contribution": 0.13299746811389923,
+        "fires_on_share_of_color": 0.0967741935483871,
+        "top_concepts": [
+          "salmon",
+          "peach",
+          "blush"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/16514",
+        "label": "mentions of different types of fish, specifically salmon and trout"
+      },
+      {
+        "index": 18152,
+        "mean_contribution": 0.13249386847019196,
+        "fires_on_share_of_color": 0.06451612903225806,
+        "top_concepts": [
+          "pig",
+          "piglet"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/18152",
+        "label": "references to pigs and pig-related topics"
+      },
+      {
+        "index": 7305,
+        "mean_contribution": 0.10078104585409164,
+        "fires_on_share_of_color": 0.03225806451612903,
+        "top_concepts": [
+          "conch shell"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/7305",
+        "label": "references to the word \"shell.\""
+      },
+      {
+        "index": 14411,
+        "mean_contribution": 0.09730187058448792,
+        "fires_on_share_of_color": 1.0,
+        "top_concepts": [
+          "cotton candy",
+          "grapefruit",
+          "strawberry milkshake",
+          "hibiscus",
+          "piggy bank",
+          "cherry blossom"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/14411",
+        "label": "references to economic concepts or business-related terms"
+      },
+      {
+        "index": 15821,
+        "mean_contribution": 0.09519336372613907,
+        "fires_on_share_of_color": 0.6774193548387096,
+        "top_concepts": [
+          "prawn",
+          "tutu",
+          "taffy",
+          "azalea",
+          "guava",
+          "camellia"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/15821",
+        "label": "adjectives that may be related to evaluation or classification"
+      },
+      {
+        "index": 3012,
+        "mean_contribution": 0.08975976705551147,
+        "fires_on_share_of_color": 0.06451612903225806,
+        "top_concepts": [
+          "cotton candy",
+          "salmon"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/3012",
+        "label": "references to different types of candy"
+      }
+    ],
+    "brown": [
+      {
+        "index": 4698,
+        "mean_contribution": 0.4102850556373596,
+        "fires_on_share_of_color": 0.13157894736842105,
+        "top_concepts": [
+          "walnut",
+          "chestnut",
+          "hazelnut",
+          "almond",
+          "coconut"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/4698",
+        "label": "proper nouns related to specific locations"
+      },
+      {
+        "index": 23496,
+        "mean_contribution": 0.21492786705493927,
+        "fires_on_share_of_color": 0.18421052631578946,
+        "top_concepts": [
+          "chocolate",
+          "cocoa",
+          "caramel",
+          "coffee",
+          "espresso",
+          "walnut"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/23496",
+        "label": "references to chocolate products"
+      },
+      {
+        "index": 52,
+        "mean_contribution": 0.20694637298583984,
+        "fires_on_share_of_color": 0.07894736842105263,
+        "top_concepts": [
+          "coffee",
+          "espresso",
+          "cocoa"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/52",
+        "label": "mentions of coffee-related terms"
+      },
+      {
+        "index": 3820,
+        "mean_contribution": 0.1920800358057022,
+        "fires_on_share_of_color": 1.0,
+        "top_concepts": [
+          "dirt",
+          "cinnamon",
+          "gravy",
+          "saddle",
+          "soil",
+          "cardboard"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/3820",
+        "label": "terms related to political and social movements or actions"
+      },
+      {
+        "index": 15206,
+        "mean_contribution": 0.15961408615112305,
+        "fires_on_share_of_color": 0.10526315789473684,
+        "top_concepts": [
+          "dirt",
+          "mud",
+          "saddle",
+          "soil"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/15206",
+        "label": "mentions of dirt or dirt-related descriptions"
+      },
+      {
+        "index": 607,
+        "mean_contribution": 0.15472398698329926,
+        "fires_on_share_of_color": 0.07894736842105263,
+        "top_concepts": [
+          "leather",
+          "saddle",
+          "burlap"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/607",
+        "label": "mentions of leather material"
+      },
+      {
+        "index": 22197,
+        "mean_contribution": 0.143854558467865,
+        "fires_on_share_of_color": 0.10526315789473684,
+        "top_concepts": [
+          "wood",
+          "bark",
+          "log",
+          "tree trunk"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/22197",
+        "label": "words related to wood or wooden materials"
+      },
+      {
+        "index": 7036,
+        "mean_contribution": 0.13866116106510162,
+        "fires_on_share_of_color": 0.7105263157894737,
+        "top_concepts": [
+          "walnut",
+          "acorn",
+          "hazelnut",
+          "burlap",
+          "pretzel",
+          "chestnut"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/7036",
+        "label": "food ingredients, with a focus on specific fruits, nuts, and herbs"
+      }
+    ],
+    "black": [
+      {
+        "index": 3820,
+        "mean_contribution": 0.31859174370765686,
+        "fires_on_share_of_color": 0.9714285714285714,
+        "top_concepts": [
+          "asphalt",
+          "tire",
+          "shadow",
+          "pupil",
+          "coal",
+          "ant"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/3820",
+        "label": "terms related to political and social movements or actions"
+      },
+      {
+        "index": 14411,
+        "mean_contribution": 0.16526532173156738,
+        "fires_on_share_of_color": 0.9714285714285714,
+        "top_concepts": [
+          "vinyl record",
+          "witch hat",
+          "obsidian",
+          "hearse",
+          "caviar",
+          "bowling ball"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/14411",
+        "label": "references to economic concepts or business-related terms"
+      },
+      {
+        "index": 22452,
+        "mean_contribution": 0.14447881281375885,
+        "fires_on_share_of_color": 0.05714285714285714,
+        "top_concepts": [
+          "top hat",
+          "witch hat"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/22452",
+        "label": "references to hats or actions involving hats"
+      },
+      {
+        "index": 778,
+        "mean_contribution": 0.09831550717353821,
+        "fires_on_share_of_color": 0.02857142857142857,
+        "top_concepts": [
+          "shadow"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/778",
+        "label": "mentions of political positions and titles"
+      },
+      {
+        "index": 10202,
+        "mean_contribution": 0.09094363451004028,
+        "fires_on_share_of_color": 0.02857142857142857,
+        "top_concepts": [
+          "caviar"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/10202",
+        "label": "words containing the subsequence \"iar\""
+      },
+      {
+        "index": 867,
+        "mean_contribution": 0.08258343487977982,
+        "fires_on_share_of_color": 0.02857142857142857,
+        "top_concepts": [
+          "hockey puck"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/867",
+        "label": "phrases related to ice hockey plays and movements, particularly those involving handling or controlling the puck"
+      },
+      {
+        "index": 12883,
+        "mean_contribution": 0.07818252593278885,
+        "fires_on_share_of_color": 0.05714285714285714,
+        "top_concepts": [
+          "coal",
+          "charcoal"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/12883",
+        "label": "phrases related to coal production and its impact on various aspects such as economy, employment, and the environment"
+      },
+      {
+        "index": 6230,
+        "mean_contribution": 0.07523486763238907,
+        "fires_on_share_of_color": 0.05714285714285714,
+        "top_concepts": [
+          "ink",
+          "charcoal"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/6230",
+        "label": "mentions or occurrences of the word \"ink\""
+      }
+    ],
+    "white": [
+      {
+        "index": 20094,
+        "mean_contribution": 0.13168683648109436,
+        "fires_on_share_of_color": 0.06976744186046512,
+        "top_concepts": [
+          "snow",
+          "blizzard",
+          "avalanche"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/20094",
+        "label": "mentions of heavy snowfall"
+      },
+      {
+        "index": 4390,
+        "mean_contribution": 0.11188147962093353,
+        "fires_on_share_of_color": 0.06976744186046512,
+        "top_concepts": [
+          "bone",
+          "pearl",
+          "tooth"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/4390",
+        "label": "keywords related to bones and bone health"
+      },
+      {
+        "index": 10872,
+        "mean_contribution": 0.10392170399427414,
+        "fires_on_share_of_color": 0.046511627906976744,
+        "top_concepts": [
+          "flour",
+          "cauliflower"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/10872",
+        "label": "references to ingredients and cooking instructions"
+      },
+      {
+        "index": 24319,
+        "mean_contribution": 0.10128091275691986,
+        "fires_on_share_of_color": 0.06976744186046512,
+        "top_concepts": [
+          "cream",
+          "marshmallow",
+          "yogurt"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/24319",
+        "label": "foods or recipes containing cream"
+      },
+      {
+        "index": 3897,
+        "mean_contribution": 0.08705887198448181,
+        "fires_on_share_of_color": 0.046511627906976744,
+        "top_concepts": [
+          "milk",
+          "yogurt"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/3897",
+        "label": "references to milk products and related terms"
+      },
+      {
+        "index": 16398,
+        "mean_contribution": 0.07773544639348984,
+        "fires_on_share_of_color": 0.023255813953488372,
+        "top_concepts": [
+          "skull"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/16398",
+        "label": "words related to the human skull and head"
+      },
+      {
+        "index": 11346,
+        "mean_contribution": 0.07139695435762405,
+        "fires_on_share_of_color": 0.046511627906976744,
+        "top_concepts": [
+          "seagull",
+          "skull"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/11346",
+        "label": "words related to the name \"Gull\""
+      },
+      {
+        "index": 21926,
+        "mean_contribution": 0.06672868877649307,
+        "fires_on_share_of_color": 0.023255813953488372,
+        "top_concepts": [
+          "lily"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/21926",
+        "label": "phrases related to names and locations containing the substring \"ily\""
+      }
+    ],
+    "gray": [
+      {
+        "index": 19912,
+        "mean_contribution": 0.14175750315189362,
+        "fires_on_share_of_color": 0.15217391304347827,
+        "top_concepts": [
+          "stone",
+          "granite",
+          "tombstone",
+          "slate",
+          "boulder",
+          "concrete"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/19912",
+        "label": "mentions of the word \"stone\" in the text"
+      },
+      {
+        "index": 3507,
+        "mean_contribution": 0.12340737879276276,
+        "fires_on_share_of_color": 0.43478260869565216,
+        "top_concepts": [
+          "granite",
+          "concrete",
+          "graphite",
+          "duct tape",
+          "gravel",
+          "aluminum"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/3507",
+        "label": "concrete-related terms and materials"
+      },
+      {
+        "index": 3647,
+        "mean_contribution": 0.0996023416519165,
+        "fires_on_share_of_color": 0.10869565217391304,
+        "top_concepts": [
+          "concrete",
+          "cement",
+          "sidewalk",
+          "pavement",
+          "gravel"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/3647",
+        "label": "concrete-related words"
+      },
+      {
+        "index": 14353,
+        "mean_contribution": 0.09502851963043213,
+        "fires_on_share_of_color": 0.391304347826087,
+        "top_concepts": [
+          "rhino",
+          "koala",
+          "hippo",
+          "squirrel",
+          "dolphin",
+          "shark"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/14353",
+        "label": "words related to animals, specifically focusing on rhinos and sea otters"
+      },
+      {
+        "index": 3820,
+        "mean_contribution": 0.0949968695640564,
+        "fires_on_share_of_color": 1.0,
+        "top_concepts": [
+          "granite",
+          "gravel",
+          "wolf",
+          "pavement",
+          "armor",
+          "steel"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/3820",
+        "label": "terms related to political and social movements or actions"
+      },
+      {
+        "index": 17607,
+        "mean_contribution": 0.09407659620046616,
+        "fires_on_share_of_color": 0.043478260869565216,
+        "top_concepts": [
+          "rock",
+          "boulder"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/17607",
+        "label": "mentions of the word \"rock\" in various contexts"
+      },
+      {
+        "index": 18991,
+        "mean_contribution": 0.09175758063793182,
+        "fires_on_share_of_color": 0.08695652173913043,
+        "top_concepts": [
+          "steel",
+          "graphite",
+          "aluminum",
+          "iron"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/18991",
+        "label": "the word \"steel\" at different levels of relevance, with some activations indicating a very strong match"
+      },
+      {
+        "index": 4575,
+        "mean_contribution": 0.0915595069527626,
+        "fires_on_share_of_color": 0.021739130434782608,
+        "top_concepts": [
+          "iron"
+        ],
+        "url": "https://www.neuronpedia.org/gpt2-small/5-res-jb/4575",
+        "label": "references to the element \"iron\" and actions related to iron"
+      }
+    ]
+  }
+}

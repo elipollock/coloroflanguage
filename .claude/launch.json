@@ -1,0 +1,31 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "colorlang",
+      "runtimeExecutable": "C:/Users/elibp/.venvs/coloroflanguage/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "colorlang.server",
+        "--port",
+        "8765"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "colorlang-gemma",
+      "runtimeExecutable": "C:/Users/elibp/.venvs/coloroflanguage/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "colorlang.server",
+        "--model",
+        "gemma-2-2b",
+        "--backend",
+        "modal",
+        "--port",
+        "8766"
+      ],
+      "port": 8766
+    }
+  ]
+}

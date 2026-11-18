@@ -1,0 +1,1330 @@
+{
+  "model": "gemma-2-2b",
+  "layer": 8,
+  "sae": "google/gemma-scope-2b-pt-res/layer_7/width_16k/average_l0_69",
+  "sae_layer": 7,
+  "sae_folder": "layer_7/width_16k/average_l0_69",
+  "neuronpedia": "gemma-2-2b/7-gemmascope-res-16k",
+  "summary": {
+    "probe_acc_on_these_prompts": 1.0,
+    "features_only_acc": 0.9841269841269841,
+    "features_only_agreement_with_probe": 0.9841269841269841,
+    "residual_only_acc": 0.6450617283950617,
+    "mean_winning_logit": 5.665520668029785,
+    "mean_feature_part": 4.044875621795654,
+    "mean_constant_part": 0.05915333330631256,
+    "mean_residual_part": 1.5614911317825317,
+    "mean_active_features": 148.22134038800706
+  },
+  "per_color": {
+    "red": [
+      {
+        "index": 10415,
+        "mean_contribution": 0.3751027584075928,
+        "fires_on_share_of_color": 0.34375,
+        "top_concepts": [
+          "chili pepper",
+          "hot sauce",
+          "paprika",
+          "ketchup",
+          "tomato",
+          "radish"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10415",
+        "label": "ingredients and food items, particularly those associated with spice and flavor in various cuisines"
+      },
+      {
+        "index": 8206,
+        "mean_contribution": 0.21765737235546112,
+        "fires_on_share_of_color": 0.15625,
+        "top_concepts": [
+          "fire engine",
+          "firetruck",
+          "fire extinguisher",
+          "fire hydrant",
+          "cranberry"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/8206",
+        "label": "items related to emergency services and firefighting"
+      },
+      {
+        "index": 14570,
+        "mean_contribution": 0.16826805472373962,
+        "fires_on_share_of_color": 0.65625,
+        "top_concepts": [
+          "pomegranate",
+          "cranberry",
+          "radish",
+          "poppy",
+          "raspberry",
+          "tomato"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/14570",
+        "label": "names of specific plants and their parts"
+      },
+      {
+        "index": 13710,
+        "mean_contribution": 0.15184101462364197,
+        "fires_on_share_of_color": 0.96875,
+        "top_concepts": [
+          "ketchup",
+          "radish",
+          "tomato",
+          "ladybug",
+          "fire hydrant",
+          "strawberry"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/13710",
+        "label": "references to specific types of food and their characteristics"
+      },
+      {
+        "index": 10376,
+        "mean_contribution": 0.13270752131938934,
+        "fires_on_share_of_color": 0.4375,
+        "top_concepts": [
+          "pomegranate",
+          "apple",
+          "strawberry",
+          "raspberry",
+          "cherry",
+          "cranberry"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10376",
+        "label": "specific types of fruits and their diversity"
+      },
+      {
+        "index": 1388,
+        "mean_contribution": 0.12588074803352356,
+        "fires_on_share_of_color": 0.25,
+        "top_concepts": [
+          "ketchup",
+          "hot sauce",
+          "paprika",
+          "cranberry",
+          "tomato",
+          "raspberry"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1388",
+        "label": "types of sauces and their ingredients in food descriptions"
+      },
+      {
+        "index": 928,
+        "mean_contribution": 0.11542154103517532,
+        "fires_on_share_of_color": 0.125,
+        "top_concepts": [
+          "blood",
+          "pomegranate",
+          "lipstick",
+          "ruby"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/928",
+        "label": "references to blood in various contexts"
+      },
+      {
+        "index": 13506,
+        "mean_contribution": 0.10983777791261673,
+        "fires_on_share_of_color": 0.53125,
+        "top_concepts": [
+          "ruby",
+          "radish",
+          "raspberry",
+          "rose",
+          "cranberry",
+          "crab"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/13506",
+        "label": "technical or programming terms related to resource management and data handling"
+      }
+    ],
+    "orange": [
+      {
+        "index": 11233,
+        "mean_contribution": 0.6970979571342468,
+        "fires_on_share_of_color": 0.8333333333333334,
+        "top_concepts": [
+          "kumquat",
+          "tangerine",
+          "clementine",
+          "apricot",
+          "marigold",
+          "persimmon"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/11233",
+        "label": "references to colors and their descriptions"
+      },
+      {
+        "index": 10376,
+        "mean_contribution": 0.6440439820289612,
+        "fires_on_share_of_color": 0.5333333333333333,
+        "top_concepts": [
+          "nectarine",
+          "kumquat",
+          "clementine",
+          "persimmon",
+          "mango",
+          "apricot"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10376",
+        "label": "specific types of fruits and their diversity"
+      },
+      {
+        "index": 738,
+        "mean_contribution": 0.592681884765625,
+        "fires_on_share_of_color": 0.6333333333333333,
+        "top_concepts": [
+          "butternut squash",
+          "sweet potato",
+          "yam",
+          "jack-o'-lantern",
+          "carrot",
+          "cantaloupe"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/738",
+        "label": "ingredients and cooking methods related to healthy recipes"
+      },
+      {
+        "index": 10513,
+        "mean_contribution": 0.0955759584903717,
+        "fires_on_share_of_color": 0.5333333333333333,
+        "top_concepts": [
+          "orangutan",
+          "fox",
+          "tiger",
+          "monarch butterfly",
+          "clownfish",
+          "kumquat"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10513",
+        "label": "specific species of animals and their interactions within ecosystems"
+      },
+      {
+        "index": 10048,
+        "mean_contribution": 0.09411270916461945,
+        "fires_on_share_of_color": 0.1,
+        "top_concepts": [
+          "campfire",
+          "ember",
+          "life jacket"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10048",
+        "label": "terms related to fire safety and incidents involving fire"
+      },
+      {
+        "index": 10077,
+        "mean_contribution": 0.09161747246980667,
+        "fires_on_share_of_color": 1.0,
+        "top_concepts": [
+          "life jacket",
+          "kumquat",
+          "papaya",
+          "sweet potato",
+          "clownfish",
+          "goldfish"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10077",
+        "label": "concepts and terminology related to scientific research, particularly in physics and biological sciences"
+      },
+      {
+        "index": 12287,
+        "mean_contribution": 0.08314055949449539,
+        "fires_on_share_of_color": 1.0,
+        "top_concepts": [
+          "life jacket",
+          "kumquat",
+          "clownfish",
+          "orangutan",
+          "nectarine",
+          "cantaloupe"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/12287",
+        "label": "specific nouns and related actions or concepts within a variety of contexts"
+      },
+      {
+        "index": 5968,
+        "mean_contribution": 0.08182547986507416,
+        "fires_on_share_of_color": 0.2,
+        "top_concepts": [
+          "orangutan",
+          "tiger",
+          "clownfish",
+          "goldfish",
+          "fox",
+          "marmalade"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/5968",
+        "label": "references to animal studies or related ecological research contexts"
+      }
+    ],
+    "yellow": [
+      {
+        "index": 13710,
+        "mean_contribution": 0.2831081748008728,
+        "fires_on_share_of_color": 1.0,
+        "top_concepts": [
+          "rubber duck",
+          "banana",
+          "pineapple",
+          "lemon",
+          "sunflower",
+          "dandelion"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/13710",
+        "label": "references to specific types of food and their characteristics"
+      },
+      {
+        "index": 11233,
+        "mean_contribution": 0.26623785495758057,
+        "fires_on_share_of_color": 0.5483870967741935,
+        "top_concepts": [
+          "buttercup",
+          "sunflower",
+          "turmeric",
+          "egg yolk",
+          "daffodil",
+          "mustard"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/11233",
+        "label": "references to colors and their descriptions"
+      },
+      {
+        "index": 1752,
+        "mean_contribution": 0.18739575147628784,
+        "fires_on_share_of_color": 0.4838709677419355,
+        "top_concepts": [
+          "turmeric",
+          "lemon",
+          "butter",
+          "honey",
+          "cheese",
+          "mustard"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1752",
+        "label": "ingredients commonly used in cooking and recipes"
+      },
+      {
+        "index": 10023,
+        "mean_contribution": 0.11189944297075272,
+        "fires_on_share_of_color": 0.22580645161290322,
+        "top_concepts": [
+          "dandelion",
+          "buttercup",
+          "sunflower",
+          "corn",
+          "daffodil",
+          "mustard"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10023",
+        "label": "terms related to agricultural practices and crop breeding"
+      },
+      {
+        "index": 2239,
+        "mean_contribution": 0.10509192198514938,
+        "fires_on_share_of_color": 0.25806451612903225,
+        "top_concepts": [
+          "omelet",
+          "egg yolk",
+          "chick",
+          "custard",
+          "banana",
+          "rubber duck"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/2239",
+        "label": "terms related to egg production and preparation"
+      },
+      {
+        "index": 1249,
+        "mean_contribution": 0.09664290398359299,
+        "fires_on_share_of_color": 0.06451612903225806,
+        "top_concepts": [
+          "sun",
+          "sunflower"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1249",
+        "label": "references to the sun and its effects or characteristics"
+      },
+      {
+        "index": 1554,
+        "mean_contribution": 0.08460650593042374,
+        "fires_on_share_of_color": 0.2903225806451613,
+        "top_concepts": [
+          "cheese",
+          "omelet",
+          "butter",
+          "custard",
+          "egg yolk",
+          "mustard"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1554",
+        "label": "references to cheese and related dairy products in food contexts"
+      },
+      {
+        "index": 3287,
+        "mean_contribution": 0.07475690543651581,
+        "fires_on_share_of_color": 0.03225806451612903,
+        "top_concepts": [
+          "taxi"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/3287",
+        "label": "references to taxi cab services and drivers"
+      }
+    ],
+    "green": [
+      {
+        "index": 6546,
+        "mean_contribution": 1.126224160194397,
+        "fires_on_share_of_color": 0.90625,
+        "top_concepts": [
+          "leaf",
+          "grass",
+          "fern",
+          "shamrock",
+          "moss",
+          "seaweed"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/6546",
+        "label": "terms related to plants and their parts"
+      },
+      {
+        "index": 3769,
+        "mean_contribution": 0.39791086316108704,
+        "fires_on_share_of_color": 0.5,
+        "top_concepts": [
+          "parsley",
+          "spinach",
+          "kale",
+          "lettuce",
+          "basil",
+          "broccoli"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/3769",
+        "label": "specific ingredients or food items that are related to cooking or recipes"
+      },
+      {
+        "index": 738,
+        "mean_contribution": 0.23127755522727966,
+        "fires_on_share_of_color": 0.59375,
+        "top_concepts": [
+          "zucchini",
+          "broccoli",
+          "cucumber",
+          "kale",
+          "lettuce",
+          "celery"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/738",
+        "label": "ingredients and cooking methods related to healthy recipes"
+      },
+      {
+        "index": 14570,
+        "mean_contribution": 0.1983836442232132,
+        "fires_on_share_of_color": 0.875,
+        "top_concepts": [
+          "avocado",
+          "parsley",
+          "basil",
+          "zucchini",
+          "spinach",
+          "cucumber"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/14570",
+        "label": "names of specific plants and their parts"
+      },
+      {
+        "index": 10537,
+        "mean_contribution": 0.13254672288894653,
+        "fires_on_share_of_color": 0.65625,
+        "top_concepts": [
+          "alligator",
+          "lizard",
+          "kale",
+          "broccoli",
+          "frog",
+          "fern"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10537",
+        "label": "references to specific geographic locations and ethnic groups"
+      },
+      {
+        "index": 13710,
+        "mean_contribution": 0.10521838814020157,
+        "fires_on_share_of_color": 1.0,
+        "top_concepts": [
+          "frog",
+          "lettuce",
+          "broccoli",
+          "cucumber",
+          "pickle",
+          "alligator"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/13710",
+        "label": "references to specific types of food and their characteristics"
+      },
+      {
+        "index": 7695,
+        "mean_contribution": 0.10057882219552994,
+        "fires_on_share_of_color": 0.96875,
+        "top_concepts": [
+          "clover",
+          "frog",
+          "jade",
+          "alligator",
+          "emerald",
+          "lizard"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/7695",
+        "label": "references to the term \"tiger.\""
+      },
+      {
+        "index": 13835,
+        "mean_contribution": 0.09916650503873825,
+        "fires_on_share_of_color": 0.4375,
+        "top_concepts": [
+          "lime",
+          "cucumber",
+          "lettuce",
+          "celery",
+          "pickle",
+          "mint"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/13835",
+        "label": "ingredients and elements related to drinks and culinary preparations involving citrus fruits"
+      }
+    ],
+    "blue": [
+      {
+        "index": 15381,
+        "mean_contribution": 0.2832528352737427,
+        "fires_on_share_of_color": 0.43333333333333335,
+        "top_concepts": [
+          "sea",
+          "ocean",
+          "tide",
+          "Neptune",
+          "aquarium",
+          "water"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/15381",
+        "label": "terms related to bodies of water, particularly the sea and ocean"
+      },
+      {
+        "index": 2442,
+        "mean_contribution": 0.21626518666744232,
+        "fires_on_share_of_color": 0.3,
+        "top_concepts": [
+          "fjord",
+          "lake",
+          "lagoon",
+          "pond",
+          "glacier",
+          "bay"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/2442",
+        "label": "terms related to lakes and water bodies"
+      },
+      {
+        "index": 10941,
+        "mean_contribution": 0.2003820389509201,
+        "fires_on_share_of_color": 0.5666666666666667,
+        "top_concepts": [
+          "ocean",
+          "sea",
+          "fjord",
+          "tide",
+          "bay",
+          "aquarium"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10941",
+        "label": "terms related to coastal and marine life"
+      },
+      {
+        "index": 10312,
+        "mean_contribution": 0.15818512439727783,
+        "fires_on_share_of_color": 0.3333333333333333,
+        "top_concepts": [
+          "lapis lazuli",
+          "peacock",
+          "cornflower",
+          "sapphire",
+          "hydrangea",
+          "cobalt"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10312",
+        "label": "references to fluorescent labeling and detection methods in scientific contexts"
+      },
+      {
+        "index": 7994,
+        "mean_contribution": 0.1360708624124527,
+        "fires_on_share_of_color": 0.23333333333333334,
+        "top_concepts": [
+          "lake",
+          "pond",
+          "bay",
+          "lagoon",
+          "fjord",
+          "swimming pool"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/7994",
+        "label": "references to lakes and bodies of water"
+      },
+      {
+        "index": 9142,
+        "mean_contribution": 0.11668118089437485,
+        "fires_on_share_of_color": 0.3333333333333333,
+        "top_concepts": [
+          "swimming pool",
+          "lagoon",
+          "water",
+          "pond",
+          "ocean",
+          "aquarium"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9142",
+        "label": "references to swimming, pools, and related water activities"
+      },
+      {
+        "index": 15516,
+        "mean_contribution": 0.09953318536281586,
+        "fires_on_share_of_color": 0.26666666666666666,
+        "top_concepts": [
+          "blueberry",
+          "denim",
+          "sapphire",
+          "jeans",
+          "lapis lazuli",
+          "cobalt"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/15516",
+        "label": "references to the color blue"
+      },
+      {
+        "index": 6984,
+        "mean_contribution": 0.0888863354921341,
+        "fires_on_share_of_color": 0.23333333333333334,
+        "top_concepts": [
+          "river",
+          "ocean",
+          "fjord",
+          "tide",
+          "lagoon",
+          "glacier"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/6984",
+        "label": "references to rivers and related geographical features"
+      }
+    ],
+    "purple": [
+      {
+        "index": 14570,
+        "mean_contribution": 0.9518555998802185,
+        "fires_on_share_of_color": 0.9,
+        "top_concepts": [
+          "elderberry",
+          "wisteria",
+          "acai",
+          "crocus",
+          "mulberry",
+          "petunia"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/14570",
+        "label": "names of specific plants and their parts"
+      },
+      {
+        "index": 10376,
+        "mean_contribution": 0.457107275724411,
+        "fires_on_share_of_color": 0.6333333333333333,
+        "top_concepts": [
+          "boysenberry",
+          "grape juice",
+          "plum",
+          "elderberry",
+          "grape",
+          "grape jelly"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10376",
+        "label": "specific types of fruits and their diversity"
+      },
+      {
+        "index": 10697,
+        "mean_contribution": 0.24529851973056793,
+        "fires_on_share_of_color": 0.6,
+        "top_concepts": [
+          "wisteria",
+          "petunia",
+          "lilac",
+          "pansy",
+          "crocus",
+          "hyacinth"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10697",
+        "label": "references to specific plant species and their characteristics"
+      },
+      {
+        "index": 8890,
+        "mean_contribution": 0.17457856237888336,
+        "fires_on_share_of_color": 0.13333333333333333,
+        "top_concepts": [
+          "wine",
+          "grape",
+          "grape juice",
+          "amethyst"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/8890",
+        "label": "references to wine and related alcoholic beverages"
+      },
+      {
+        "index": 10312,
+        "mean_contribution": 0.1739196926355362,
+        "fires_on_share_of_color": 0.8666666666666667,
+        "top_concepts": [
+          "petunia",
+          "lilac",
+          "amethyst",
+          "wisteria",
+          "acai",
+          "lavender"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10312",
+        "label": "references to fluorescent labeling and detection methods in scientific contexts"
+      },
+      {
+        "index": 438,
+        "mean_contribution": 0.15488822758197784,
+        "fires_on_share_of_color": 0.7,
+        "top_concepts": [
+          "aubergine",
+          "boysenberry",
+          "eggplant",
+          "elderberry",
+          "mulberry",
+          "bruise"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/438",
+        "label": "references to color and contrasting shades"
+      },
+      {
+        "index": 738,
+        "mean_contribution": 0.14019827544689178,
+        "fires_on_share_of_color": 0.5,
+        "top_concepts": [
+          "aubergine",
+          "beet",
+          "eggplant",
+          "taro",
+          "ube",
+          "petunia"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/738",
+        "label": "ingredients and cooking methods related to healthy recipes"
+      },
+      {
+        "index": 6546,
+        "mean_contribution": 0.12006627023220062,
+        "fires_on_share_of_color": 0.7333333333333333,
+        "top_concepts": [
+          "thistle",
+          "heather",
+          "pansy",
+          "orchid",
+          "wisteria",
+          "petunia"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/6546",
+        "label": "terms related to plants and their parts"
+      }
+    ],
+    "pink": [
+      {
+        "index": 7298,
+        "mean_contribution": 0.2020493745803833,
+        "fires_on_share_of_color": 0.5161290322580645,
+        "top_concepts": [
+          "cherry blossom",
+          "cotton candy",
+          "piggy bank",
+          "taffy",
+          "valentine",
+          "peony"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/7298",
+        "label": "elements related to celebrations and festive activities"
+      },
+      {
+        "index": 14570,
+        "mean_contribution": 0.1683512032032013,
+        "fires_on_share_of_color": 0.7419354838709677,
+        "top_concepts": [
+          "hibiscus",
+          "camellia",
+          "guava",
+          "azalea",
+          "peony",
+          "carnation"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/14570",
+        "label": "names of specific plants and their parts"
+      },
+      {
+        "index": 10312,
+        "mean_contribution": 0.13680998980998993,
+        "fires_on_share_of_color": 0.7419354838709677,
+        "top_concepts": [
+          "cotton candy",
+          "flamingo",
+          "azalea",
+          "hibiscus",
+          "blush",
+          "bubblegum"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10312",
+        "label": "references to fluorescent labeling and detection methods in scientific contexts"
+      },
+      {
+        "index": 15225,
+        "mean_contribution": 0.13269640505313873,
+        "fires_on_share_of_color": 0.1935483870967742,
+        "top_concepts": [
+          "ham",
+          "salmon",
+          "shrimp",
+          "prawn",
+          "pig",
+          "piglet"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/15225",
+        "label": "specific types of meat dishes and their preparation methods"
+      },
+      {
+        "index": 9338,
+        "mean_contribution": 0.11081576347351074,
+        "fires_on_share_of_color": 0.22580645161290322,
+        "top_concepts": [
+          "carnation",
+          "camellia",
+          "cherry blossom",
+          "peony",
+          "azalea",
+          "hibiscus"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9338",
+        "label": "terms related to flowers and floral arrangements"
+      },
+      {
+        "index": 3977,
+        "mean_contribution": 0.10881509631872177,
+        "fires_on_share_of_color": 0.6129032258064516,
+        "top_concepts": [
+          "grapefruit",
+          "flamingo",
+          "prawn",
+          "guava",
+          "lotus",
+          "shrimp"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/3977",
+        "label": "names of people and entities, primarily focusing on their relationships and social interactions"
+      },
+      {
+        "index": 10376,
+        "mean_contribution": 0.10850173234939575,
+        "fires_on_share_of_color": 0.4838709677419355,
+        "top_concepts": [
+          "guava",
+          "peach",
+          "grapefruit",
+          "strawberry milkshake",
+          "taffy",
+          "camellia"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10376",
+        "label": "specific types of fruits and their diversity"
+      },
+      {
+        "index": 9311,
+        "mean_contribution": 0.10556154698133469,
+        "fires_on_share_of_color": 0.5161290322580645,
+        "top_concepts": [
+          "ham",
+          "gums",
+          "bubblegum",
+          "earthworm",
+          "flamingo",
+          "salmon"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9311",
+        "label": "terms related to marine biology and silicon compounds"
+      }
+    ],
+    "brown": [
+      {
+        "index": 9484,
+        "mean_contribution": 0.2301260530948639,
+        "fires_on_share_of_color": 0.21052631578947367,
+        "top_concepts": [
+          "coffee",
+          "espresso",
+          "cocoa",
+          "caramel",
+          "hazelnut",
+          "chocolate"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9484",
+        "label": "references to coffee-related items and establishments"
+      },
+      {
+        "index": 1752,
+        "mean_contribution": 0.20774850249290466,
+        "fires_on_share_of_color": 0.5263157894736842,
+        "top_concepts": [
+          "cinnamon",
+          "caramel",
+          "chocolate",
+          "coconut",
+          "molasses",
+          "hazelnut"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1752",
+        "label": "ingredients commonly used in cooking and recipes"
+      },
+      {
+        "index": 15273,
+        "mean_contribution": 0.2041943371295929,
+        "fires_on_share_of_color": 0.2894736842105263,
+        "top_concepts": [
+          "tree trunk",
+          "wood",
+          "walnut",
+          "log",
+          "bark",
+          "twig"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/15273",
+        "label": "references to compositions, properties, and applications of wood and forestry-related materials"
+      },
+      {
+        "index": 10513,
+        "mean_contribution": 0.19541680812835693,
+        "fires_on_share_of_color": 0.2631578947368421,
+        "top_concepts": [
+          "otter",
+          "beaver",
+          "bear",
+          "deer",
+          "moose",
+          "sparrow"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10513",
+        "label": "specific species of animals and their interactions within ecosystems"
+      },
+      {
+        "index": 2643,
+        "mean_contribution": 0.1588836908340454,
+        "fires_on_share_of_color": 0.5789473684210527,
+        "top_concepts": [
+          "leather",
+          "burlap",
+          "cardboard",
+          "cork",
+          "wood",
+          "walnut"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/2643",
+        "label": "materials and their properties used in construction and manufacturing"
+      },
+      {
+        "index": 11695,
+        "mean_contribution": 0.1567704826593399,
+        "fires_on_share_of_color": 0.39473684210526316,
+        "top_concepts": [
+          "pretzel",
+          "caramel",
+          "peanut",
+          "chocolate",
+          "hazelnut",
+          "almond"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/11695",
+        "label": "references to snack foods and desserts"
+      },
+      {
+        "index": 2523,
+        "mean_contribution": 0.13602735102176666,
+        "fires_on_share_of_color": 1.0,
+        "top_concepts": [
+          "mud",
+          "wood",
+          "acorn",
+          "bear",
+          "cork",
+          "coconut"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/2523",
+        "label": "terms related to botany and biological processes"
+      },
+      {
+        "index": 733,
+        "mean_contribution": 0.13196031749248505,
+        "fires_on_share_of_color": 0.5,
+        "top_concepts": [
+          "chocolate",
+          "pretzel",
+          "cinnamon",
+          "caramel",
+          "potato",
+          "hazelnut"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/733",
+        "label": "references to food and dietary elements"
+      }
+    ],
+    "black": [
+      {
+        "index": 438,
+        "mean_contribution": 0.7057436108589172,
+        "fires_on_share_of_color": 0.7428571428571429,
+        "top_concepts": [
+          "ebony",
+          "raven",
+          "charcoal",
+          "obsidian",
+          "soot",
+          "crow"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/438",
+        "label": "references to color and contrasting shades"
+      },
+      {
+        "index": 5476,
+        "mean_contribution": 0.08674485981464386,
+        "fires_on_share_of_color": 0.37142857142857144,
+        "top_concepts": [
+          "tuxedo",
+          "caviar",
+          "limousine",
+          "top hat",
+          "ebony",
+          "panther"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/5476",
+        "label": "luxury car brands and models"
+      },
+      {
+        "index": 6544,
+        "mean_contribution": 0.07640241086483002,
+        "fires_on_share_of_color": 0.37142857142857144,
+        "top_concepts": [
+          "ink",
+          "tar",
+          "asphalt",
+          "soot",
+          "caviar",
+          "mascara"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/6544",
+        "label": "terms related to adhesive materials and their applications in various contexts"
+      },
+      {
+        "index": 11070,
+        "mean_contribution": 0.06652677804231644,
+        "fires_on_share_of_color": 0.2857142857142857,
+        "top_concepts": [
+          "spider",
+          "panther",
+          "ant",
+          "gorilla",
+          "raven",
+          "crow"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/11070",
+        "label": "proper nouns and key names associated with notable individuals or entities"
+      },
+      {
+        "index": 6460,
+        "mean_contribution": 0.057438403367996216,
+        "fires_on_share_of_color": 0.22857142857142856,
+        "top_concepts": [
+          "ant",
+          "spider",
+          "crow",
+          "bat",
+          "raven",
+          "panther"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/6460",
+        "label": "terminology and concepts related to insects, particularly mosquitoes and their interactions with other species"
+      },
+      {
+        "index": 11924,
+        "mean_contribution": 0.05668919160962105,
+        "fires_on_share_of_color": 0.08571428571428572,
+        "top_concepts": [
+          "shadow",
+          "ninja",
+          "crow"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/11924",
+        "label": "references to shadows and their characteristics"
+      },
+      {
+        "index": 1822,
+        "mean_contribution": 0.053657691925764084,
+        "fires_on_share_of_color": 0.17142857142857143,
+        "top_concepts": [
+          "tire",
+          "asphalt",
+          "tarmac",
+          "tar",
+          "pupil",
+          "witch hat"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/1822",
+        "label": "terms and phrases related to tire construction and material properties"
+      },
+      {
+        "index": 16344,
+        "mean_contribution": 0.05297871679067612,
+        "fires_on_share_of_color": 0.08571428571428572,
+        "top_concepts": [
+          "oil",
+          "ink",
+          "asphalt"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/16344",
+        "label": "terms and phrases related to the oil and gas industry"
+      }
+    ],
+    "white": [
+      {
+        "index": 5841,
+        "mean_contribution": 0.24139782786369324,
+        "fires_on_share_of_color": 0.23255813953488372,
+        "top_concepts": [
+          "snow",
+          "snowman",
+          "blizzard",
+          "snowflake",
+          "avalanche",
+          "igloo"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/5841",
+        "label": "terms related to snow and cold weather conditions"
+      },
+      {
+        "index": 7695,
+        "mean_contribution": 0.11982594430446625,
+        "fires_on_share_of_color": 0.7906976744186046,
+        "top_concepts": [
+          "pearl",
+          "swan",
+          "daisy",
+          "seagull",
+          "lily",
+          "snowflake"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/7695",
+        "label": "references to the term \"tiger.\""
+      },
+      {
+        "index": 9480,
+        "mean_contribution": 0.10586197674274445,
+        "fires_on_share_of_color": 0.09302325581395349,
+        "top_concepts": [
+          "cream",
+          "milk",
+          "yogurt",
+          "ivory"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9480",
+        "label": "references to dairy products and ingredients"
+      },
+      {
+        "index": 4705,
+        "mean_contribution": 0.09315294027328491,
+        "fires_on_share_of_color": 0.27906976744186046,
+        "top_concepts": [
+          "ghost",
+          "seagull",
+          "dove",
+          "egret",
+          "cloud",
+          "swan"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/4705",
+        "label": "terms related to supernatural beings and phenomena, particularly angels and ghosts"
+      },
+      {
+        "index": 2679,
+        "mean_contribution": 0.09098445624113083,
+        "fires_on_share_of_color": 0.11627906976744186,
+        "top_concepts": [
+          "flour",
+          "rice",
+          "cauliflower",
+          "tofu",
+          "cotton"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/2679",
+        "label": "dishes and foods that are staple carbohydrates, particularly rice and various types of bread"
+      },
+      {
+        "index": 4033,
+        "mean_contribution": 0.06723542511463165,
+        "fires_on_share_of_color": 1.0,
+        "top_concepts": [
+          "paper",
+          "tooth",
+          "ghost",
+          "milk",
+          "pearl",
+          "porcelain"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/4033",
+        "label": "terms related to legal agreements and compositions"
+      },
+      {
+        "index": 10980,
+        "mean_contribution": 0.06630587577819824,
+        "fires_on_share_of_color": 0.06976744186046512,
+        "top_concepts": [
+          "wedding dress",
+          "ivory",
+          "cauliflower"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10980",
+        "label": "terms and concepts related to weddings and marriage dynamics"
+      },
+      {
+        "index": 8288,
+        "mean_contribution": 0.06524564325809479,
+        "fires_on_share_of_color": 0.046511627906976744,
+        "top_concepts": [
+          "cloud",
+          "snowflake"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/8288",
+        "label": "references to cloud technology and services"
+      }
+    ],
+    "gray": [
+      {
+        "index": 11220,
+        "mean_contribution": 0.44304797053337097,
+        "fires_on_share_of_color": 0.5217391304347826,
+        "top_concepts": [
+          "stone",
+          "granite",
+          "cinder block",
+          "pebble",
+          "boulder",
+          "rock"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/11220",
+        "label": "references to stone and its various forms and uses"
+      },
+      {
+        "index": 10513,
+        "mean_contribution": 0.291650652885437,
+        "fires_on_share_of_color": 0.30434782608695654,
+        "top_concepts": [
+          "manatee",
+          "koala",
+          "squirrel",
+          "dolphin",
+          "hippo",
+          "rhino"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10513",
+        "label": "specific species of animals and their interactions within ecosystems"
+      },
+      {
+        "index": 4806,
+        "mean_contribution": 0.24341130256652832,
+        "fires_on_share_of_color": 0.30434782608695654,
+        "top_concepts": [
+          "steel",
+          "iron",
+          "aluminum",
+          "pewter",
+          "tin",
+          "concrete"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/4806",
+        "label": "references to various types of metals and their applications or properties"
+      },
+      {
+        "index": 4224,
+        "mean_contribution": 0.17236702144145966,
+        "fires_on_share_of_color": 0.30434782608695654,
+        "top_concepts": [
+          "donkey",
+          "pigeon",
+          "elephant",
+          "dolphin",
+          "hippo",
+          "manatee"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/4224",
+        "label": "mentions of various animal species and their relationships to livestock"
+      },
+      {
+        "index": 10946,
+        "mean_contribution": 0.10265447944402695,
+        "fires_on_share_of_color": 0.43478260869565216,
+        "top_concepts": [
+          "elephant",
+          "rhino",
+          "hippo",
+          "manatee",
+          "boulder",
+          "battleship"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/10946",
+        "label": "references to the character Bigfoot and associated physical attributes"
+      },
+      {
+        "index": 2643,
+        "mean_contribution": 0.09882232546806335,
+        "fires_on_share_of_color": 0.41304347826086957,
+        "top_concepts": [
+          "pewter",
+          "aluminum",
+          "granite",
+          "graphite",
+          "concrete",
+          "steel"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/2643",
+        "label": "materials and their properties used in construction and manufacturing"
+      },
+      {
+        "index": 9680,
+        "mean_contribution": 0.08177098631858826,
+        "fires_on_share_of_color": 0.17391304347826086,
+        "top_concepts": [
+          "dust",
+          "ash",
+          "gravel",
+          "smoke",
+          "pebble",
+          "cement"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/9680",
+        "label": "references to dust and its effects in various contexts"
+      },
+      {
+        "index": 4705,
+        "mean_contribution": 0.06717732548713684,
+        "fires_on_share_of_color": 0.2608695652173913,
+        "top_concepts": [
+          "mist",
+          "storm cloud",
+          "fog",
+          "smoke",
+          "dolphin",
+          "manatee"
+        ],
+        "url": "https://www.neuronpedia.org/gemma-2-2b/7-gemmascope-res-16k/4705",
+        "label": "terms related to supernatural beings and phenomena, particularly angels and ghosts"
+      }
+    ]
+  }
+}
