@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from .colorize import Colorizer, load_info
 from .config import ROOT
 from .labels import get_labels
+from . import poet
 
 app = FastAPI(title="Color of Language")
 MODEL = os.environ.get("COLORLANG_MODEL", "gpt2")
@@ -45,7 +46,10 @@ def index():
 
 @app.get("/api/info")
 def info():
-    return {**load_info(MODEL), "backend": BACKEND}
+    steer = None
+    if poet.available():
+        steer = {"model": poet.STEER_MODEL, "layer": shades().layer, "n_anchors": len(shades().names), "live": BACKEND == "modal"}
+    return {**load_info(MODEL), "backend": BACKEND, "steer": steer}
 
 
 @app.post("/api/colorize")
@@ -84,6 +88,45 @@ def labels(req: LabelsRequest):
         return {}
     np_model, np_source = decomp["neuronpedia"].split("/")
     return get_labels(np_model, np_source, req.ids[:40])
+
+
+_shades = None
+
+
+def shades() -> poet.ShadeMap:
+    global _shades
+    if _shades is None:
+        _shades = poet.ShadeMap()
+    return _shades
+
+
+class ShadeRequest(BaseModel):
+    hex: str
+    strength: float = 0.4
+    seed: int = 0
+
+
+@app.post("/api/recipe")
+def recipe(req: ShadeRequest):
+    """The named colors blended into a shade's patch. Computed here; no GPU involved."""
+    try:
+        return {"recipe": shades().recipe(req.hex)}
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/poem")
+def poem(req: ShadeRequest):
+    """A poem written under the shade's patch, and one without it (see colorlang/poet.py)."""
+    try:
+        poet.ShadeMap.check(req.hex)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    if BACKEND != "modal":
+        raise HTTPException(400, "Poems need the GPU: start the viewer with --backend modal")
+    import modal
+
+    return modal.Cls.from_name("coloroflanguage", "Poet")(model=poet.STEER_MODEL).write.remote(req.hex, req.strength, req.seed)
 
 
 def main():

@@ -109,6 +109,117 @@ noise. Gray is the probe's default: about +1.1 of a gray score is baseline rathe
 Feature descriptions are Neuronpedia's automatic labels and are sometimes wrong. The concept list is hand-written and small. Per-layer numbers and confusion matrices are in
 `artifacts/*.json`.
 
+## The inverse: from a shade to a steered poem
+
+The goal is a color picker that turns any shade into a patch on the model's activations and has
+the model write a poem under it. Stage 1 is the map from shades to activations
+(`python -m colorlang.colorspace`). It uses 949 named colors with known RGB values from the xkcd
+color survey (public domain, `data/xkcd/rgb.txt`), read on the instruction-tuned Gemma-2-2b.
+
+![Named colors in true color space and as read from the model](artifacts/colorspace_gemma-2-2b-it.png)
+
+**The model has a color geometry.** A linear readout of the layer-8 residual stream recovers a
+color name's position in perceptual color space (OKLab). With every name sharing a head word held
+out together ("dark green", "sea green" and "green" all unseen), R² is 0.74 for lightness, 0.78
+for green–red and 0.73 for blue–yellow. With shuffled colors it is 0.00. Every layer from 5 up
+gives 0.71–0.75.
+
+**Three ways to build a patch for an arbitrary shade**, each scored on held-out colors by how
+well the patch matches the color's real activation (cosine), and by how far in color space the
+best-matching real color is from the target (chance is about 0.28–0.31):
+
+| Patch | Random names held out: cosine / distance | Head word unseen: cosine / distance |
+|---|---|---|
+| Blend of the 8 nearest named colors | 0.50 / 0.10 | 0.28 / 0.12 |
+| Linear map from 3 color coordinates | 0.38 / 0.12 | 0.23 / 0.15 |
+| Quadratic map | 0.46 / 0.09 | 0.29 / 0.13 |
+
+The nearest-names blend is the default: it is as good as the alternatives and comes with a
+readable recipe (a dark gray is "30% charcoal grey, 15% dark grey blue, 13% charcoal, …").
+
+A three-coordinate color map accounts for only 12% of what distinguishes one color name's
+activation from another; the rest is the wording of the name.
+
+### Stage 2: steering poems (`colorlang/steer.py`)
+
+The patch is added to the residual stream at one layer, on every token, while the model answers
+"Write a short poem." Strength is the patch's size relative to the typical activation at that
+layer. Each poem is scored by the unsteered model: which of the eleven basic colors it says best
+matches the poem, whether the poem names the target color, and how fluent the poem is (average
+negative log-likelihood per token; 0.86 unsteered).
+
+| Layer 8, strength | Judged as the target color | Names the color | Fluency (lower is better) |
+|---|---|---|---|
+| none | 9% | – | 0.86 |
+| 0.15 | 17% | 0% | 0.77 |
+| 0.25 | 17% | 0% | 0.86 |
+| 0.35 | 28% | 6% | 0.97 |
+| 0.5 | 36% | 0% | 1.37 |
+| 0.7 | 50% | 3% | 2.14 |
+| 1.0 | 56% | 0% | 3.79 |
+
+Averages over the eleven basic colors and three random seeds each (33 poems per row).
+
+- **It works, and it evokes rather than names.** At strength 0.5, gray gives "The city sleeps, a
+  canvas of stone, / Underneath a sky of endless moan"; yellow gives "The sun dips low, a golden
+  gleam, / Across the meadow, a vibrant stream". The color word itself almost never appears.
+- **Usable range is about 0.35–0.5 at layer 8.** Below that the effect is faint; above about 0.7
+  the poems lose coherence. Layer 12 is stronger per unit of strength (43% at 0.35) at a similar
+  cost in fluency. Layers 4 and 16 were only tried at strengths of 0.5 and up.
+- **Some colors steer much better than others.** At layer 8, strength 0.5: yellow 99%, gray 70%,
+  green 69%, blue 42%, purple 35%, red 34%, orange 33% (usually judged yellow); pink, brown,
+  black and white stay under 10%. Black poems are judged gray.
+- **Shades of one hue give different poems.** Navy: "The night unfurls, a canvas black, / Stars
+  like diamonds"; sky blue: "The clouds drift by, a canvas vast, / With wisps of white". Charcoal
+  gives moonlit midnight, pale gray drifting clouds; maroon "a crimson stain upon the sky", pale
+  pink "petals unfurl, a whisper of dawn". The automatic check for this is weak: asked "dark or
+  light?", the model calls nearly every poem light (dark shades 0.89, light shades 1.00), so the
+  evidence for shade sensitivity is mostly from reading the poems.
+
+Caveats: three to five seeds per condition; the judge is the same model that wrote the poems;
+unsteered poems are judged "blue", which inflates blue's baseline. All poems and scores are in
+`artifacts/steer_*.json`.
+
+### Stage 3: the color picker (`colorlang/poet.py`, top card of the viewer)
+
+Start the Gemma viewer (`python -m colorlang.server --model gemma-2-2b --backend modal`), pick any
+shade, set the strength, and press "Write poem". The viewer shows:
+
+- the shade's recipe, the eight nearest named colors and their shares, updated as you move the
+  picker (computed locally, no GPU);
+- the poem written under the patch next to one written without it from the same random draws,
+  so differences are due to the patch;
+- for each poem, which basic color the unsteered model matches it to;
+- "Another draft" for a different random seed, and a link that sends the poem to the word-by-word
+  colorizer.
+
+The patch is applied at layer 8; strength defaults to 0.4. Forty-one survey names that are insults
+or bodily fluids ("puke green") are left out of the anchors. Poems run on the deployed Modal class
+`Poet` (T4, about 6 seconds a poem once awake, about 40 after idling).
+
+## The public demo (`docs/`, `modal_live.py`, `colorlang/gate.py`)
+
+`docs/` is a static page for GitHub Pages. It needs no server: `docs/gallery.json` holds 1,350
+poems written in advance (225 shades, three strengths, two drafts; `modal run modal_app.py::gallery`)
+and the page shows the one for the nearest shade.
+
+A "write a fresh poem" button appears when `LIVE_URL` in `docs/index.html` points at the public
+endpoint in `modal_live.py`. That endpoint is a separate Modal app holding no GPU and no
+credentials. Before a request may wake the GPU it must pass, in order: an on/off switch, input
+checks (a hex color, a strength, a seed; the prompt is fixed), an allowed-origin check, a daily
+budget, a queue limit and per-visitor limits. The budget is in estimated GPU dollars per UTC day
+(default $2): each request is charged for its duration plus the 30 idle seconds the GPU stays
+awake afterwards. Tests: `python -m unittest tests.test_gate` (needs `httpx`).
+
+```
+modal deploy modal_live.py                        # make the endpoint public
+modal run modal_live.py::status                   # today's estimated spend
+modal run modal_live.py::switch --enabled false   # pause fresh poems
+modal app stop coloroflanguage-live               # remove the endpoint
+```
+
+Set a workspace budget in Modal's Usage & Billing page as the backstop.
+
 ## Run it
 
 ```

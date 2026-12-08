@@ -1,6 +1,6 @@
 # Where things stand
 
-Last updated 2026-11-18. See [README.md](README.md) for the method and full results.
+Last updated 2026-12-03. See [README.md](README.md) for the method and full results.
 
 ## What exists
 
@@ -17,6 +17,44 @@ Last updated 2026-11-18. See [README.md](README.md) for the method and full resu
 - **Viewer** (`web/index.html`, `colorlang/server.py`): hover text to see each word's color and
   the SAE features behind it; "Compare similar words" panel.
 - **Modal app** (`modal_app.py`): training run and a live scorer for Gemma.
+
+## Color picker to steered poem
+
+Idea: pick any shade, turn it into a patch on the residual stream, and have the model write a
+short poem under it (dark gray -> winter dreariness, yellow -> an ode to the sun).
+
+- **Stage 1, done** (`colorlang/colorspace.py`, `colorlang/plot_colorspace.py`): 949 xkcd color
+  names read on `gemma-2-2b-it`. Color position is linearly decodable at layer 8 (R2 about 0.75
+  with the head word unseen). `PatchMaker` builds a patch for any shade; the nearest-names blend
+  is the default. Anchors for layer 8 are in `artifacts/colorspace_gemma-2-2b-it.npz`; all layers
+  are in `~/.cache/colorlang/colors_gemma-2-2b-it.npz` (also in the Modal volume).
+- **Stage 2, done** (`colorlang/steer.py`; `modal run modal_app.py::sweep --kind coarse|fine`):
+  `Steerer` adds a patch at one layer during generation and scores poems with the unsteered model.
+  Works: judged target color rises from 9% to 36% at layer 8, strength 0.5, with poems that evoke
+  the color without naming it. Usable range 0.35-0.5 at layer 8; coherence breaks above 0.7.
+  Yellow, gray, green steer well; pink, brown, black, white barely register. Shade pairs (navy vs
+  sky blue) read clearly differently, but the "dark or light?" judge is saturated and needs
+  replacing (try "day or night?", or count dark/light vocabulary).
+- **Stage 3, done** (`colorlang/poet.py`, `/api/recipe` and `/api/poem` in the server, top card of
+  the viewer, Modal class `Poet`): color picker, strength slider, live recipe, steered and
+  unsteered poem side by side with the model's color match for each. Checked in the browser with
+  charcoal (moonlit city; judged blue 70%, gray 27%) and pale yellow (golden sunset; yellow 93%).
+- Not done: a better dark/light measure; anchors from colored things rather than color names, which
+  might help pink, brown, black and white; choosing the layer in the interface (only layer-8
+  anchors are saved in `artifacts/`).
+
+## Release (in progress)
+
+Goal: blog post on www.elibpollock.com, demo page at /coloroflanguage/ (GitHub Pages from `docs/`),
+public repo.
+
+- Done: commit emails rewritten to the GitHub no-reply address; static demo page and gallery in
+  `docs/`; guarded endpoint written and unit-tested (`modal_live.py`, `colorlang/gate.py`), **not
+  deployed**; Modal workspace budget set to $30 by the owner.
+- To do: repo cleanup (license, README for outsiders, local paths in `.claude/launch.json` and this
+  file); blog post; then release: delete and recreate the GitHub repo (the old commits with the
+  personal email are still reachable by hash), make it public, enable Pages on `docs/`, deploy
+  `modal_live.py`, set `LIVE_URL` and `POST_URL` in `docs/index.html`, test the live button end to end.
 
 ## Picking it back up
 
@@ -41,11 +79,12 @@ After changing anything under `colorlang/` or `artifacts/` that the scorer uses,
 
 ## Modal state
 
-- App `coloroflanguage` is **deployed**. It has no public URL, runs on a T4 only while the viewer
+- App `coloroflanguage` is **deployed** with two classes, `Scorer` (word colors) and `Poet`
+  (steered poems), each on its own T4. It has no public URL, runs on a T4 only while the viewer
   is calling it, and shuts down after two idle minutes, so it costs nothing while unused.
   Remove it with `python -m modal app stop coloroflanguage`.
 - Volume `colorlang-cache` holds the Gemma weights, the SAE and the cached activations.
-- Spend so far: an estimated $0.40–0.50 of the $26 credit. This is an estimate from run times,
+- Spend so far: an estimated $1.00 of the $26 credit. This is an estimate from run times,
   not read from the billing page.
 
 ## Open questions

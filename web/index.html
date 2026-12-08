@@ -10,6 +10,7 @@
     --c: #2b2c33; --strength: 0;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; min-height: 100%; }
   body {
     font: 15px/1.5 ui-sans-serif, system-ui, "Segoe UI", sans-serif; color: var(--ink);
@@ -77,6 +78,41 @@
   #cmp .cell { display: inline-flex; align-items: center; gap: 7px; }
   #cmp .dim { opacity: .45; }
   #cmpnote { margin-top: 12px; }
+  .picker { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; margin-top: 14px; }
+  @media (max-width: 700px) { .picker { grid-template-columns: 1fr; } }
+  #sv { position: relative; height: 190px; border-radius: 10px; cursor: crosshair; touch-action: none; border: 1px solid var(--line);
+        background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(var(--h, 50), 100%, 50%); }
+  #hue { position: relative; height: 16px; margin-top: 12px; border-radius: 8px; cursor: ew-resize; touch-action: none;
+         background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+  .dot { position: absolute; width: 16px; height: 16px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+         border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.7); background: var(--shade); }
+  #huedot { top: 50%; background: hsl(var(--h, 50), 100%, 50%); }
+  .chosen { display: flex; align-items: center; gap: 10px; }
+  #shadesw { width: 44px; height: 44px; border-radius: 10px; background: var(--shade); border: 2px solid rgba(255,255,255,.85); flex: none; }
+  #shadehex { width: 104px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
+  .presets button { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); cursor: pointer; padding: 0; }
+  .presets button:hover { transform: scale(1.15); }
+  .slider { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+  .slider { flex-wrap: wrap; }
+  .slider input { order: 3; flex: 1 1 100%; min-width: 0; max-width: 320px; margin: 2px 0 0; accent-color: var(--ink); }
+  #strengthnote { min-height: 1.5em; margin-top: 4px; }
+  .slider b { color: var(--ink); font-variant-numeric: tabular-nums; min-width: 2.4em; }
+  #recipebar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin: 14px 0 8px; gap: 2px; }
+  #recipebar span { min-width: 3px; }
+  #recipe { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+  #recipe span { display: inline-flex; align-items: center; gap: 6px; }
+  #recipe .sw { width: 11px; height: 11px; }
+  button.alt { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 9px; padding: 7px 14px; font: 14px inherit; cursor: pointer; }
+  button.alt:disabled, .presets button:disabled { opacity: .5; cursor: default; }
+  #poems { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  @media (max-width: 700px) { #poems { grid-template-columns: 1fr; } }
+  .poem { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #15161a; }
+  .poem.steered { border-color: var(--shade); box-shadow: inset 4px 0 0 var(--shade); }
+  .poem h4 { font: 600 11px/1.2 inherit; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+  .poem pre { font: 17px/1.6 Georgia, "Times New Roman", serif; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 12px; }
+  .poem .judged { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+  .poem .link { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: 13px inherit; padding: 0; margin-top: 8px; }
   details { margin-top: 20px; color: var(--muted); font-size: 13px; }
   details table { border-collapse: collapse; margin-top: 8px; }
   details td, details th { padding: 2px 10px 2px 0; text-align: left; font-variant-numeric: tabular-nums; }
@@ -90,6 +126,34 @@
 </header>
 <main>
   <section>
+    <div class="card" id="poemcard" style="margin-bottom:20px" hidden>
+      <h3>From a color to a poem</h3>
+      <div class="hint">Pick any shade. It becomes a nudge to the model's internal activations, built from the nearest named colors, and is applied while <span id="steermodel"></span> answers “Write a short poem.” The prompt never mentions a color.</div>
+      <div class="picker">
+        <div>
+          <div id="sv" role="application" aria-label="Saturation and brightness"><div class="dot" id="svdot"></div></div>
+          <div id="hue" role="application" aria-label="Hue"><div class="dot" id="huedot"></div></div>
+        </div>
+        <div>
+          <div class="chosen"><span id="shadesw"></span><input class="txt" id="shadehex" spellcheck="false" maxlength="7" aria-label="Hex code"></div>
+          <div class="presets" id="presets"></div>
+          <label class="slider">Strength <input type="range" id="strength" min="0" max="0.8" step="0.01" value="0.4"> <b id="strengthv"></b></label>
+          <div class="hint" id="strengthnote"></div>
+        </div>
+      </div>
+      <div id="recipebar"></div>
+      <div id="recipe"></div>
+      <div class="row">
+        <button class="go" id="poemgo">Write poem</button>
+        <button class="alt" id="poemagain" disabled>Another draft</button>
+        <span id="poemstatus" class="hint"></span>
+      </div>
+      <div id="poems" hidden>
+        <div class="poem steered"><h4 id="steeredhead"></h4><pre id="steeredtext"></pre><div class="judged" id="steeredjudge"></div>
+          <button class="link" id="poemcolorize">Color this poem word by word</button></div>
+        <div class="poem"><h4>Without the nudge, same random draws</h4><pre id="plaintext"></pre><div class="judged" id="plainjudge"></div></div>
+      </div>
+    </div>
     <div class="card">
       <div class="controls">
         <label class="chk"><input type="checkbox" id="paint"> Paint every word</label>
@@ -309,6 +373,111 @@ async function colorize() {
   $("#go").disabled = false;
 }
 
+// ---- From a color to a poem
+const PRESETS = ["#3f4347", "#d8dcd6", "#01153e", "#75bbfd", "#06470c", "#9ffeb0", "#650021", "#ffcfdc", "#35063e", "#c79fef", "#ceb301", "#ffff84", "#e50000", "#f97306", "#653700", "#000000", "#ffffff"];
+let seed = 0, recipeTimer = null, poemBusy = false, shadeHex = "#ceb301", hsv = { h: 52, s: 1, v: 0.8 };
+
+function hsvToHex({ h, s, v }) {
+  const f = n => { const k = (n + h / 60) % 6; return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))).toString(16).padStart(2, "0"); };
+  return "#" + f(5) + f(3) + f(1);
+}
+function hexToHsv(hex, keep) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+  let h = keep.h;                                   // grays have no hue: keep the last one
+  if (d > 0) h = 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  return { h, s: max ? d / max : keep.s, v: max };
+}
+// Dragging in the field or along the hue strip picks a shade continuously.
+function drag(el, fn) {
+  const at = e => { const r = el.getBoundingClientRect(), c = v => Math.max(0, Math.min(1, v));
+                    fn(c((e.clientX - r.left) / r.width), c((e.clientY - r.top) / r.height)); setShade(hsvToHex(hsv), true); };
+  el.addEventListener("pointerdown", e => { el.setPointerCapture(e.pointerId); at(e); });
+  el.addEventListener("pointermove", e => { if (el.hasPointerCapture(e.pointerId)) at(e); });
+}
+
+function strengthNote() {
+  const v = +$("#strength").value;
+  $("#strengthv").textContent = v.toFixed(2);
+  $("#strengthnote").textContent = v === 0 ? "off" : v < 0.3 ? "faint, often no visible effect" : v <= 0.55 ? "usual range" : "strong, the poem may stop making sense";
+}
+
+function setShade(hex, fromField) {
+  hex = hex.toLowerCase();
+  if (!fromField) hsv = hexToHsv(hex, hsv);
+  shadeHex = hex;
+  if (document.activeElement !== $("#shadehex")) $("#shadehex").value = hex;
+  const card = $("#poemcard");
+  card.style.setProperty("--shade", hex); card.style.setProperty("--h", hsv.h.toFixed(1));
+  $("#svdot").style.left = 100 * hsv.s + "%"; $("#svdot").style.top = 100 * (1 - hsv.v) + "%";
+  $("#huedot").style.left = hsv.h / 3.6 + "%";
+  root.style.setProperty("--c", hex); root.style.setProperty("--strength", 0.6);
+  clearTimeout(recipeTimer);
+  recipeTimer = setTimeout(async () => {
+    try {
+      const res = await fetch("/api/recipe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hex }) });
+      if (res.ok && shadeHex === hex) renderRecipe((await res.json()).recipe);
+    } catch (e) {}
+  }, 60);
+}
+
+function renderRecipe(recipe) {
+  $("#recipebar").innerHTML = recipe.map(r => `<span style="flex:${r.weight};background:${r.hex}" title="${esc(r.name)} ${Math.round(r.weight * 100)}%"></span>`).join("");
+  $("#recipe").innerHTML = recipe.map(r => `<span>${swatch(r.hex)}${esc(r.name)} ${Math.round(r.weight * 100)}%</span>`).join("");
+}
+
+function judged(dist) {
+  const order = dist.map((v, k) => k).sort((a, b) => dist[b] - dist[a]).slice(0, 2).filter(k => dist[k] >= 0.05);
+  return "Shown only this poem, the model matches it to " + order.map(k => `${swatch(info.colors[k].hex)}<b style="color:var(--ink)">${info.colors[k].name}</b> ${Math.round(dist[k] * 100)}%`).join(", ");
+}
+
+async function writePoem(nextDraft) {
+  if (poemBusy) return;
+  if (nextDraft) seed += 1;
+  const hex = shadeHex, strength = +$("#strength").value;
+  poemBusy = true; $("#poemgo").disabled = $("#poemagain").disabled = true;
+  const t0 = Date.now();
+  const tick = setInterval(() => {
+    const sec = Math.round((Date.now() - t0) / 1000);
+    $("#poemstatus").textContent = `writing… ${sec}s` + (sec >= 8 ? " (the GPU takes about a minute to wake after idling)" : "");
+  }, 1000);
+  $("#poemstatus").textContent = "writing…";
+  try {
+    const res = await fetch("/api/poem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hex, strength, seed }) });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.status + " " + res.statusText);
+    const out = await res.json();
+    $("#poems").hidden = false;
+    $("#poems").style.setProperty("--shade", out.hex);
+    $("#steeredhead").innerHTML = `Nudged toward ${swatch(out.hex)} ${out.hex} at strength ${out.strength.toFixed(2)}`;
+    $("#steeredtext").textContent = out.steered.poem || "(empty)";
+    $("#plaintext").textContent = out.plain.poem || "(empty)";
+    $("#steeredjudge").innerHTML = judged(out.steered.judge);
+    $("#plainjudge").innerHTML = judged(out.plain.judge);
+    renderRecipe(out.recipe);
+    $("#poemstatus").textContent = `draft ${out.seed + 1} · layer ${out.layer} · ${((Date.now() - t0) / 1000).toFixed(0)}s`;
+  } catch (e) { $("#poemstatus").textContent = "error: " + e.message; }
+  clearInterval(tick);
+  poemBusy = false; $("#poemgo").disabled = $("#poemagain").disabled = false;
+}
+
+function initPoem() {
+  if (!info.steer) return;
+  $("#poemcard").hidden = false;
+  $("#steermodel").textContent = info.steer.model;
+  $("#presets").innerHTML = PRESETS.map(h => `<button style="background:${h}" data-hex="${h}" title="${h}" aria-label="${h}"></button>`).join("");
+  $("#presets").onclick = e => { if (e.target.dataset.hex) setShade(e.target.dataset.hex); };
+  drag($("#sv"), (x, y) => { hsv.s = x; hsv.v = 1 - y; });
+  drag($("#hue"), x => { hsv.h = 360 * x; });
+  $("#shadehex").addEventListener("blur", () => { $("#shadehex").value = shadeHex; });
+  $("#shadehex").addEventListener("input", e => { if (/^#[0-9a-f]{6}$/i.test(e.target.value.trim())) setShade(e.target.value.trim()); });
+  $("#strength").addEventListener("input", strengthNote);
+  $("#poemgo").onclick = () => writePoem(false);
+  $("#poemagain").onclick = () => writePoem(true);
+  $("#poemcolorize").onclick = () => { $("#input").value = $("#steeredtext").textContent; colorize(); $("#stage").scrollIntoView({ behavior: "smooth", block: "center" }); };
+  if (!info.steer.live) { $("#poemgo").disabled = true; $("#poemstatus").textContent = "Writing poems needs the GPU: start the viewer with --backend modal."; }
+  strengthNote(); setShade(shadeHex);
+}
+
 async function init() {
   try { info = await (await fetch("/api/info")).json(); }
   catch (e) { $("#meta").textContent = "could not reach the server: " + e.message; return; }
@@ -332,6 +501,7 @@ async function init() {
     $("#cmpsamples").append(b);
   }
   $("#input").value = SAMPLES.Concrete;
+  initPoem();
   colorize();
 }
 

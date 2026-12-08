@@ -9,3 +9,5 @@ numpy
 fastapi
 uvicorn[standard]
 modal
+matplotlib
+httpx  # only for tests/test_gate.py

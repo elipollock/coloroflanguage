@@ -16,7 +16,12 @@ CACHE = Path(os.environ.get("COLORLANG_CACHE") or Path.home() / ".cache" / "colo
 MODELS = {
     "gpt2": "gpt2",
     "gemma-2-2b": "unsloth/gemma-2-2b",
+    "gemma-2-2b-it": "unsloth/gemma-2-2b-it",   # instruction-tuned: used for steered generation
 }
+
+# Chat models see user text after a turn marker; reading activations with it in place keeps
+# them in the distribution the model is later steered in.
+PROMPT_PREFIX = {"gemma-2-2b-it": "<start_of_turn>user\n"}
 
 # The eleven basic color terms (Berlin & Kay), with a display hex for each.
 COLORS: dict[str, str] = {
