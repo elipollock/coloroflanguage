@@ -2,8 +2,24 @@
 
 Do language models have something like synesthesia? Many people associate colors with abstract
 concepts (envy is green, Monday is yellow). This project looks for a **color representation
-inside an LLM** and reads it off every token of arbitrary text. In the viewer, the page takes on
-the color the model most associates with the word under your cursor.
+inside a language model** and uses it in both directions:
+
+- **Reading.** A probe on the model's internal activations assigns a color to every word of any
+  text, and sparse-autoencoder features explain why. Envy comes out green, anger red, death
+  black, none of which the probe was trained on.
+- **Writing.** Any shade from a color picker is turned into a nudge to the model's activations
+  while it answers "Write a short poem." A dark gray gives a sleeping city under moonlight; a
+  pale yellow gives a golden sunset. The prompt never mentions a color.
+
+**Try the color picker:** https://www.elibpollock.com/coloroflanguage/
+
+![Named colors in true color space and as read from the model](artifacts/colorspace_gemma-2-2b-it.png)
+
+Models: GPT-2 small (runs on a laptop) and Gemma-2-2b (needs a GPU; the scripts use
+[Modal](https://modal.com)). Contents: [reading color](#how-color-is-read-and-explained) ·
+[results](#results-reading-color) · [from a shade to a poem](#the-inverse-from-a-shade-to-a-steered-poem) ·
+[the public demo](#the-public-demo-docs-modal_livepy-colorlanggatepy) · [run it](#run-it) ·
+[credits](#credits) · [license](#license)
 
 ## How color is read, and explained
 
@@ -20,7 +36,7 @@ sub-threshold is amplified. The viewer shows the largest terms for the word unde
 Colors are the eleven basic color terms: red, orange, yellow, green, blue, purple, pink, brown,
 black, white, gray.
 
-## Results so far
+## Results: reading color
 
 Accuracy is always on **concepts the probe never saw** (5-fold, split by concept). Chance is 9%.
 
@@ -111,12 +127,14 @@ Feature descriptions are Neuronpedia's automatic labels and are sometimes wrong.
 
 ## The inverse: from a shade to a steered poem
 
-The goal is a color picker that turns any shade into a patch on the model's activations and has
-the model write a poem under it. Stage 1 is the map from shades to activations
-(`python -m colorlang.colorspace`). It uses 949 named colors with known RGB values from the xkcd
-color survey (public domain, `data/xkcd/rgb.txt`), read on the instruction-tuned Gemma-2-2b.
+A color picker turns any shade into a patch on the model's activations, and the model writes a
+poem under it. This was built in three stages.
 
-![Named colors in true color space and as read from the model](artifacts/colorspace_gemma-2-2b-it.png)
+### Stage 1: a map from shades to activations (`colorlang/colorspace.py`)
+
+The map uses 949 named colors with known RGB values from the xkcd color survey (public domain,
+`data/xkcd/rgb.txt`), read on the instruction-tuned Gemma-2-2b. The figure at the top of this
+page shows the result (`python -m colorlang.plot_colorspace`).
 
 **The model has a color geometry.** A linear readout of the layer-8 residual stream recovers a
 color name's position in perceptual color space (OKLab). With every name sharing a head word held
@@ -218,7 +236,9 @@ modal run modal_live.py::switch --enabled false   # pause fresh poems
 modal app stop coloroflanguage-live               # remove the endpoint
 ```
 
-Set a workspace budget in Modal's Usage & Billing page as the backstop.
+If you deploy this yourself, change `ORIGINS` in `modal_live.py` to your own site, and set a
+workspace budget in Modal's Usage & Billing page as a backstop: the daily budget here is an
+estimate from list prices, not a billing limit.
 
 ## Run it
 
@@ -249,7 +269,21 @@ Activations are cached in the Modal volume `colorlang-cache`. Copy them down wit
 analysis (`python -m colorlang.decompose`) runs locally for free.
 `modal app stop coloroflanguage` removes the deployment.
 
-Gemma is loaded from the ungated mirror `unsloth/gemma-2-2b`; the Gemma terms of use apply.
+The color-to-poem side, also on Modal:
+
+```
+modal run modal_app.py::extract_colors          # activations for the named colors, cached in the volume
+modal volume get colorlang-cache acts/colors_gemma-2-2b-it.npz ~/.cache/colorlang/
+python -m colorlang.colorspace                  # the shade-to-activation map and its evaluation (local)
+modal run modal_app.py::sweep --kind coarse     # steering sweeps; also --kind fine
+modal run modal_app.py::gallery                 # the precomputed poems in docs/gallery.json
+python -m unittest tests.test_gate              # the public endpoint's limits (no model needed)
+```
+
+Modal bills by the second. Everything above was developed for about a dollar of T4 time.
+
+Gemma is loaded from the ungated mirrors `unsloth/gemma-2-2b` and `unsloth/gemma-2-2b-it`, so no
+Hugging Face token is needed; the Gemma Terms of Use still apply.
 
 ## Layout
 
@@ -262,15 +296,38 @@ Gemma is loaded from the ungated mirror `unsloth/gemma-2-2b`; the Gemma terms of
 - `colorlang/compare.py` — relative colors within a set of similar words, with a stability check
 - `colorlang/labels.py` — Neuronpedia feature descriptions, cached
 - `colorlang/colorize.py` — per-token scoring and explanation of arbitrary text
-- `colorlang/server.py`, `web/index.html` — the viewer
-- `modal_app.py` — GPU training and live scoring on Modal
-- `artifacts/` — trained probes, selected features, and all metrics
+- `colorlang/colorspace.py`, `colorlang/plot_colorspace.py` — named colors, the shade-to-patch map
+- `colorlang/steer.py` — generation under a patch, and scoring of the poems
+- `colorlang/poet.py` — a picked shade to a recipe, a patch and a poem; the precomputed gallery
+- `colorlang/gate.py`, `modal_live.py` — the public endpoint and its limits
+- `colorlang/server.py`, `web/index.html` — the local viewer (word colors and the color picker)
+- `docs/` — the static demo page
+- `modal_app.py` — GPU runs and private live scoring on Modal
+- `artifacts/` — trained probes, selected features, all metrics, and every poem from the sweeps
 
 ## Ideas for next steps
 
 - **Separate color from category**: add concepts whose color is unusual for their category
   (a red flower, a blue fruit) and see whether the probe follows color or category.
-- **Steering**: add a color feature's direction to the residual stream and see which concepts the
-  model then produces.
+- **Better anchors for steering**: build patches from colored things and associated concepts
+  instead of color names, which may help the colors that steer poorly (pink, brown, black, white).
+- **A real measure of shade sensitivity**, to replace the saturated "dark or light?" question.
 - **Attribution**: trace which upstream features drive the color features on abstract words.
 - Compare the model's associations with human synesthesia and color-emotion survey data.
+
+## Credits
+
+- Models: [GPT-2 small](https://huggingface.co/openai-community/gpt2) and
+  [Gemma 2 2B](https://ai.google.dev/gemma), the latter under the
+  [Gemma Terms of Use](https://ai.google.dev/gemma/terms).
+- Sparse autoencoders: [Gemma Scope](https://huggingface.co/google/gemma-scope-2b-pt-res) and
+  Joseph Bloom's [GPT-2 small residual SAEs](https://huggingface.co/jbloom/GPT2-Small-SAEs-Reformatted).
+  Feature descriptions come from [Neuronpedia](https://www.neuronpedia.org).
+- Color names: the [xkcd color survey](https://xkcd.com/color/rgb/), public domain (CC0).
+- Color space: Björn Ottosson's [OKLab](https://bottosson.github.io/posts/oklab/).
+- Built with Claude Code.
+
+## License
+
+The code is under the [MIT License](LICENSE). The models, sparse autoencoders and color list keep
+their own terms, linked above. The poems in `docs/gallery.json` and `artifacts/` are model output.
