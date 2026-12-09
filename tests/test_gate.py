@@ -1,7 +1,7 @@
 """python -m unittest tests.test_gate   (needs fastapi and httpx; no model, no Modal)"""
 import unittest
 
-from colorlang.gate import Gate, Refused, build_app, check_input
+from colorlang.gate import Busy, Gate, Refused, build_app, check_input
 
 ORIGIN = "https://www.elibpollock.com"
 
@@ -95,9 +95,11 @@ class HttpTest(unittest.TestCase):
         from fastapi.testclient import TestClient
 
         self.calls, self.store = [], {}
-        self.fail_next = False
+        self.fail_next = self.busy = False
 
         def write(hex_color, strength, seed):
+            if self.busy:
+                raise Busy()
             if self.fail_next:
                 raise RuntimeError("gpu fell over")
             self.calls.append((hex_color, strength, seed))
@@ -137,6 +139,17 @@ class HttpTest(unittest.TestCase):
         self.assertNotIn("gpu fell over", r.text)
         self.fail_next = False
         self.assertEqual(self.post({"hex": "#ceb301"}).status_code, 200)
+
+    def test_busy_gpu_is_explained_and_does_not_use_up_attempts(self):
+        self.busy = True
+        for _ in range(8):                              # more than the burst limit of five
+            r = self.post({"hex": "#ceb301"})
+            self.assertEqual(r.status_code, 503)
+            self.assertIn("No GPU is free", r.json()["detail"])
+        self.busy = False
+        self.assertEqual(self.post({"hex": "#ceb301"}).status_code, 200)
+        spend = [v for k, v in self.store.items() if k.startswith("spend:")]
+        self.assertGreater(spend[0], 0)                 # the waits were still charged to the budget
 
     def test_only_the_poem_route_exists(self):
         for path in ("/", "/docs", "/openapi.json"):

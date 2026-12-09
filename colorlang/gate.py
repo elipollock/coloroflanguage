@@ -11,6 +11,9 @@ Limits, in the order they are checked:
   queue         a few requests in flight at most
   per visitor   a handful per ten minutes and per day, keyed by a daily salted hash of the address
 
+If no GPU picks an admitted request up in time, `write` raises Busy: the visitor is told to try
+again later and gets the attempt back, but the budget is still charged for the wait.
+
 The store is a modal.Dict in production and a plain dict in tests. This module imports only the
 standard library at load time so the front-door image stays small.
 """
@@ -28,6 +31,13 @@ class Refused(Exception):
     def __init__(self, status: int, detail: str):
         super().__init__(detail)
         self.status, self.detail = status, detail
+
+
+class Busy(Refused):
+    """No GPU picked the request up in time. Raised by the `write` callable."""
+
+    def __init__(self):
+        super().__init__(503, "No GPU is free right now. Try again in a few minutes; the poems written in advance still work.")
 
 
 class Gate:
@@ -68,12 +78,18 @@ class Gate:
             self.store[key] = stamps + [t]
             self.store[f"spend:{day}"] = spent + self.reserve
             self.in_flight += 1
-            return {"day": day, "t0": t}
+            return {"day": day, "t0": t, "visitor": key}
 
-    def settle(self, ticket: dict) -> float:
-        """Replace the reservation with what the request is estimated to have cost. Returns that cost."""
+    def settle(self, ticket: dict, refund_visit: bool = False) -> float:
+        """Replace the reservation with what the request is estimated to have cost. Returns that cost.
+        The budget is charged either way; refund_visit gives the visitor their attempt back."""
         with self.lock:
             self.in_flight -= 1
+            if refund_visit:
+                stamps = list(self.store.get(ticket["visitor"], []))
+                if ticket["t0"] in stamps:
+                    stamps.remove(ticket["t0"])
+                    self.store[ticket["visitor"]] = stamps
             cost = min(self.reserve, (self.now() - ticket["t0"] + self.idle) * self.rate)
             key = f"spend:{ticket['day']}"
             self.store[key] = max(0.0, float(self.store.get(key, 0.0)) - self.reserve + cost)
@@ -102,7 +118,7 @@ def build_app(store, write, origins: list[str], **limits):
 
     @app.post("/poem")
     def poem(body: dict, request: Request):
-        ticket = None
+        ticket, busy = None, False
         try:
             if request.headers.get("origin") not in origins:
                 raise Refused(403, "This endpoint only serves the demo page.")
@@ -110,11 +126,12 @@ def build_app(store, write, origins: list[str], **limits):
             ticket = gate.admit(request.client.host if request.client else "unknown")
             return write(*args)
         except Refused as e:
+            busy = isinstance(e, Busy)
             return JSONResponse({"detail": e.detail}, status_code=e.status)
         except Exception:
             return JSONResponse({"detail": "The poem could not be written. Try again in a minute."}, status_code=502)
         finally:
             if ticket:
-                gate.settle(ticket)
+                gate.settle(ticket, refund_visit=busy)
 
     return app

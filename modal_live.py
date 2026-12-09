@@ -14,6 +14,7 @@ behind it is capped at DAILY_USD per day.
 import modal
 
 DAILY_USD = 2.0
+WAIT_SECONDS = 75      # a poem normally takes about 35 s from a cold start; past this, assume no GPU is free
 # http as well: GitHub Pages serves a project page over plain http unless HTTPS is enforced for that repo
 ORIGINS = [f"{scheme}://{host}" for scheme in ("https", "http") for host in ("www.elibpollock.com", "elibpollock.com")]
 
@@ -26,11 +27,19 @@ image = modal.Image.debian_slim(python_version="3.12").pip_install("fastapi[stan
 @modal.concurrent(max_inputs=8)
 @modal.asgi_app()
 def live():
-    from colorlang.gate import build_app
+    from colorlang.gate import Busy, build_app
 
     poet = modal.Cls.from_name("coloroflanguage", "Poet")(model="gemma-2-2b-it")
-    return build_app(store, lambda hex_color, strength, seed: poet.write.remote(hex_color, strength, seed),
-                     origins=ORIGINS, daily_usd=DAILY_USD)
+
+    def write(hex_color, strength, seed):
+        call = poet.write.spawn(hex_color, strength, seed)
+        try:
+            return call.get(timeout=WAIT_SECONDS)
+        except (TimeoutError, modal.exception.TimeoutError):
+            call.cancel()                       # do not let it run on a GPU after the visitor has been turned away
+            raise Busy()
+
+    return build_app(store, write, origins=ORIGINS, daily_usd=DAILY_USD)
 
 
 @app.local_entrypoint()
