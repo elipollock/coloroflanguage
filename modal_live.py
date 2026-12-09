@@ -14,7 +14,8 @@ behind it is capped at DAILY_USD per day.
 import modal
 
 DAILY_USD = 2.0
-ORIGINS = ["https://www.elibpollock.com", "https://elibpollock.com"]
+# http as well: GitHub Pages serves a project page over plain http unless HTTPS is enforced for that repo
+ORIGINS = [f"{scheme}://{host}" for scheme in ("https", "http") for host in ("www.elibpollock.com", "elibpollock.com")]
 
 app = modal.App("coloroflanguage-live")
 store = modal.Dict.from_name("colorlang-live", create_if_missing=True)
