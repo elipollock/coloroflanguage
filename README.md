@@ -13,6 +13,8 @@ inside a language model** and uses it in both directions:
 
 **Try the color picker:** https://www.elibpollock.com/coloroflanguage/
 
+**Read the write-up:** https://www.elibpollock.com/the-color-of-language/
+
 ![Named colors in true color space and as read from the model](artifacts/colorspace_gemma-2-2b-it.png)
 
 Models: GPT-2 small (runs on a laptop) and Gemma-2-2b (needs a GPU; the scripts use
