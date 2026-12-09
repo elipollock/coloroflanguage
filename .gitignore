@@ -6,3 +6,4 @@ __pycache__/
 # local working notes and editor/agent config
 STATUS.md
 .claude/
+blog/

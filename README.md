@@ -221,6 +221,10 @@ or bodily fluids ("puke green") are left out of the anchors. Poems run on the de
 poems written in advance (225 shades, three strengths, two drafts; `modal run modal_app.py::gallery`)
 and the page shows the one for the nearest shade.
 
+Below the picker, the page also has the reading direction: four passages and four sets of similar
+words scored in advance (`python -m colorlang.examples` writes `docs/words.json`), with the
+viewer's hover, "paint every word", feature explanations and comparison table.
+
 A "write a fresh poem" button appears when `LIVE_URL` in `docs/index.html` points at the public
 endpoint in `modal_live.py`. That endpoint is a separate Modal app holding no GPU and no
 credentials. Before a request may wake the GPU it must pass, in order: an on/off switch, input
@@ -299,6 +303,7 @@ Hugging Face token is needed; the Gemma Terms of Use still apply.
 - `colorlang/colorspace.py`, `colorlang/plot_colorspace.py` — named colors, the shade-to-patch map
 - `colorlang/steer.py` — generation under a patch, and scoring of the poems
 - `colorlang/poet.py` — a picked shade to a recipe, a patch and a poem; the precomputed gallery
+- `colorlang/examples.py` — precomputed word-color readings for the demo page
 - `colorlang/gate.py`, `modal_live.py` — the public endpoint and its limits
 - `colorlang/server.py`, `web/index.html` — the local viewer (word colors and the color picker)
 - `docs/` — the static demo page
